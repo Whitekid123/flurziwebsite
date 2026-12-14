@@ -10,8 +10,8 @@ export default function SiteHeader(){
  const home=path==="/";
  const links=home ? [
    {href:"/products",label:"Products"},
-   {href:"/about",label:"Company"},
-   {href:"/innovation",label:"Innovation"},
+   {href:"/about",label:"About Flurzi"},
+   {href:"/innovation",label:"Technology"},
    {href:"/partnerships",label:"Partnerships"},
  ] : SITE_LINKS;
  const [open,setOpen]=useState(false),[scrolled,setScrolled]=useState(false);
@@ -25,7 +25,7 @@ export default function SiteHeader(){
  },[]);
  const dark=!scrolled&&!open;
  useEffect(()=>{
-  const update=()=>{const hero=document.querySelector<HTMLElement>(".home-opening,.hq-page-intro,.hq-product-intro");const distance=hero?Math.max(45,hero.offsetHeight-115):45;setScrolled(scrollY>distance);};
+  const update=()=>{const hero=document.querySelector<HTMLElement>(".opening,.hq-page-intro,.hq-product-intro");const distance=hero?Math.max(45,hero.offsetHeight-115):45;setScrolled(scrollY>distance);};
   update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);
   return()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update);};
  },[path]);
@@ -47,10 +47,10 @@ export default function SiteHeader(){
  return <header className={"editorial-header "+(home?"showcase-header ":"")+(dark?"on-dark":"")+(open?" menu-open":"")} style={open?{backdropFilter:"none",WebkitBackdropFilter:"none"}:undefined}>
   <Link href="/" className="wordmark" aria-label="FLURZIHQ home" tabIndex={open?-1:0} onClick={()=>close(true)}>{home ? <span className="hq-logo"><img src="/showcase/icon.webp" width="34" height="34" alt=""/>Flurzi<sup>HQ</sup></span> : <Brand/>}</Link>
   <nav className="primary-links" aria-label="Main navigation">{links.map(l=><Link href={l.href} key={l.href} aria-current={path===l.href||path.startsWith(l.href+"/")?"page":undefined}>{l.label}</Link>)}</nav>
-  {home && <Link className="hq-contact" href="/contact">Get in touch <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></Link>}
+  {home && <Link className="hq-contact" href="/contact">Contact us <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></Link>}
   <button type="button" className="editorial-menu-button" ref={button} aria-expanded={open} aria-controls="site-menu" onClick={()=>open?close():setOpen(true)}><span>{open?"Close":"Menu"}</span><span className={open?"menu-bars expanded":"menu-bars"} aria-hidden="true"><i/><i/></span></button>
   {open&&<><div ref={backdrop} className="menu-backdrop" aria-hidden="true" onClick={()=>close()}/><div className="editorial-menu" id="site-menu" ref={panel} data-lenis-prevent>
-   <nav aria-label="Expanded navigation">{[{href:"/",label:"Home"},...SITE_LINKS].map(l=><Link key={l.href} href={l.href} onClick={()=>close(true)} aria-current={path===l.href?"page":undefined}><span className="menu-link-label">{l.label}</span><span className="menu-link-arrow" aria-hidden="true">↗</span></Link>)}</nav>
+   <nav aria-label="Expanded navigation">{[{href:"/",label:"Home"},...(home ? [...links, {href:"/contact", label:"Contact us"}] : SITE_LINKS)].map(l=><Link key={l.href} href={l.href} onClick={()=>close(true)} aria-current={path===l.href?"page":undefined}><span className="menu-link-label">{l.label}</span><span className="menu-link-arrow" aria-hidden="true">↗</span></Link>)}</nav>
    <div className="menu-secondary"><div><p>Our ecosystem</p>{platforms.map(p=><Link href={"/products/"+p.slug} key={p.slug} onClick={()=>close(true)}>{p.name}</Link>)}</div><div><p>Contact</p><Link href="/contact" onClick={()=>close(true)}>Enquiry options ↗</Link><Link href="/faq" onClick={()=>close(true)}>FAQs ↗</Link></div></div>
   </div></>}
  </header>;

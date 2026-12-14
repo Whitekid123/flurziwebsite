@@ -1,4 +1,5 @@
 import type {Metadata,Viewport} from "next";
+import { siteOrigin } from "@/lib/site-url";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./hq-tokens.css";
@@ -16,11 +17,11 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 const interTight=localFont({src:"../public/fonts/inter-tight-latin.woff2",weight:"100 900",style:"normal",variable:"--font-inter-tight",display:"swap",fallback:["Arial"]});
 export const metadata:Metadata={
- title:{default:"FLURZIHQ — One company. Seven platforms.",template:"%s | FLURZIHQ"},
+ title:{default:"Flurzi HQ | UK Software Company",template:"%s | Flurzi HQ"},
  description:"FLURZIHQ is the Flurzi headquarters — the parent company developing and managing digital platforms across workforce technology, commerce, financial commitments, entertainment and intelligent systems.",
- metadataBase:new URL("https://www.flurzi.com"),
- openGraph:{type:"website",siteName:"FLURZIHQ",locale:"en_GB",images:[{url:"/media/flurzi-icon.png",alt:"FLURZIHQ"}]},
- twitter:{card:"summary",images:["/media/flurzi-icon.png"]},
+ metadataBase:new URL(siteOrigin),
+ openGraph:{type:"website",siteName:"Flurzi HQ",locale:"en_GB",images:[{url:"/showcase/share.jpg",width:1200,height:630,alt:"Flurzi HQ — Apps for work, stories and play"}]},
+ twitter:{card:"summary_large_image",images:["/showcase/share.jpg"]},
  robots:process.env.VERCEL_ENV==="preview"?{index:false,follow:false}:{index:true,follow:true},
 };
 export const viewport:Viewport={themeColor:"#0e141a",colorScheme:"light"};

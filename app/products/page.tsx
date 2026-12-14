@@ -2,7 +2,7 @@ import PageHeroArt from "@/components/PageHeroArt";
 import type {Metadata} from "next";
 import Link from "next/link";
 import HqDirectory from "@/components/hq/HqDirectory";
-export const metadata:Metadata={title:"Our ecosystem",description:"Seven distinct platforms under FLURZIHQ, across workforce technology, commerce, financial commitments, entertainment and intelligent systems.",alternates:{canonical:"/products"}};
+export const metadata:Metadata={title:"Products and platforms",description:"Explore FlurziRush, EndNovel and Flurzi360, and see which Flurzi products are in development across commerce, finance, film and technology.",alternates:{canonical:"/products"}};
 export default function ProductsPage(){return <div className="hq-products cinema-page cinema-page-products">
  <section className="hq-page-intro"><span className="hq-eyebrow">OUR ECOSYSTEM</span><h1>Distinct platforms.<br/><em>Shared ambition.</em></h1><p>Seven platforms. Different audiences and stages of development. One technology company behind them.</p><PageHeroArt kind="products"/></section>
  <section className="hq-directory-section" aria-label="Explore FLURZIHQ platforms"><HqDirectory/></section>

@@ -1,3 +1,12 @@
-import type {MetadataRoute} from "next";
-import {platforms,LEGAL_LINKS} from "@/lib/site-content";
-export default function sitemap():MetadataRoute.Sitemap{return ["/","/about","/products","/innovation","/partnerships","/contact","/faq","/testing-opportunity",...platforms.map(p=>"/products/"+p.slug),...LEGAL_LINKS.map(l=>l.href)].map(path=>({url:"https://www.flurzi.com"+path}))}
+import type { MetadataRoute } from "next";
+import { platforms, LEGAL_LINKS } from "@/lib/site-content";
+import { siteOrigin } from "@/lib/site-url";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = [
+    "/", "/about", "/products", "/innovation", "/partnerships", "/contact", "/faq", "/testing-opportunity",
+    ...platforms.map(product => "/products/" + product.slug),
+    ...LEGAL_LINKS.map(link => link.href),
+  ];
+  return paths.map(path => ({url: siteOrigin + path}));
+}

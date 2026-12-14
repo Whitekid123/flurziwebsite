@@ -58,34 +58,89 @@ export function Preview() {
 }
 
 const slides = [
-  { name: "Flurzi HQ", title: "One company.", accent: "Many worlds.", image: "/showcase/orbit.webp",
-    copy: "We build apps for the way we work, the stories we read and the games we play.", href: "#products", action: "Explore products" },
-  { name: "FlurziRush", title: "Ready to", accent: "play?", image: "/showcase/rush.webp",
-    copy: "Discover browser games for every pace, from fast laps to quiet puzzles.", href: "#rush", action: "Explore FlurziRush" },
+  { name: "Flurzi HQ", title: "Apps for work,", accent: "stories and play.", image: "/showcase/orbit.webp",
+    copy: "Manage your team with Flurzi360, discover your next read on EndNovel or play online with FlurziRush.", href: "#products", action: "Explore products" },
+  { name: "FlurziRush", title: "Your browser,", accent: "your arcade.", image: "/showcase/rush.webp",
+    copy: "Race a friend, try a new sport or solve a puzzle. Play on the web without a download.", href: "#rush", action: "Explore FlurziRush" },
   { name: "EndNovel", title: "A world in", accent: "every story.", image: "/flagship/assets/endnovel-art.webp",
     copy: "Read a new series or listen to a story on the move.", href: "#novel", action: "Explore EndNovel" },
-  { name: "Flurzi360", title: "People at", accent: "the centre.", image: "/showcase/workflow.webp",
+  { name: "Flurzi360", title: "HR records,", accent: "in one place.", image: "/showcase/workflow.webp",
     copy: "Keep employee records, sponsorship documents and compliance checks connected.", href: "#work", action: "Explore Flurzi360" },
 ];
+
+function Orbit() {
+  const routes = [
+    "M18 598 Q385 -110 798 482",
+    "M260 560 Q595 125 940 500",
+    "M393 647 Q635 285 798 482",
+    "M18 598 Q423 310 940 500",
+  ];
+  return <svg className="routes" viewBox="0 0 960 760" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="trail">
+        <stop stopColor="#b4ddff" stopOpacity=".08"/>
+        <stop offset=".68" stopColor="#b4ddff" stopOpacity=".68"/>
+        <stop offset="1" stopColor="white" stopOpacity=".15"/>
+      </linearGradient>
+    </defs>
+    {routes.map((path,i) => <g key={path}>
+      <path d={path} stroke="url(#trail)" />
+      <path className="light-trail" d={path} stroke="#c7edff" strokeWidth="2" pathLength="100"
+        style={{animationDelay: -i * 2.3 + "s", animationDuration: (7 + i) + "s"}} />
+    </g>)}
+    {[[798,482],[260,560],[393,647],[940,500]].map(([x,y],i) =>
+      <g key={x} transform={'translate(' + x + ' ' + y + ')'}>
+        <circle r="4" fill="#fff" className="beacon"/>
+        <circle r="12" stroke="#b1dfff" className="pulse" style={{animationDelay:-i + "s"}}/>
+      </g>)}
+  </svg>;
+}
 
 export function Opening() {
   const [index, setIndex] = useState(0);
   const slide = slides[index];
-  return <section className="opening" aria-label="Flurzi highlights" aria-roledescription="carousel">
+  const [paused, setPaused] = useState(false);
+  const touchStart = useRef<{clientX:number; clientY:number} | null>(null);
+  function move(step: number) {
+    setIndex(current => (current + step + slides.length) % slides.length);
+  }
+  return <section className="opening" data-paused={paused}
+    onTouchStart={event => { touchStart.current = event.touches[0]; }}
+    onTouchEnd={event => {
+      if (touchStart.current === null) return;
+      const delta = event.changedTouches[0].clientX - touchStart.current.clientX;
+      const vertical = event.changedTouches[0].clientY - touchStart.current.clientY;
+      if (Math.abs(delta) > Math.max(65, Math.abs(vertical))) move(delta < 0 ? 1 : -1);
+      touchStart.current = null;
+    }}
+    aria-label="Flurzi highlights" aria-roledescription="carousel">
     <img key={slide.image} className="scene" src={slide.image} fetchPriority="high" alt="" />
+    {index === 0 && <Orbit />}
     <div className="opening-copy" key={slide.name} aria-live="polite">
-      <h1>{slide.title}<br/><em>{slide.accent}</em></h1>
+      <h1>{slide.title} <br/><em>{slide.accent}</em></h1>
       <p>{slide.copy}</p>
-      <a className="pill" href={slide.href}>{slide.action}</a>
+      <div className="hero-links">
+        <a className="pill" href={slide.href}>{slide.action}</a>
+        <a href="#company" className="story-link">Our story</a>
+      </div>
     </div>
     <div className="slide-controls">
+      <a className="scroll-cue-link" href="#company" aria-label="Scroll to the company story">
+        <span aria-hidden="true" />Scroll to explore
+      </a>
       <div className="slide-list">
         {slides.map(({name}, i) => <button key={name} aria-pressed={i === index}
           onClick={() => setIndex(i)}>{name}</button>)}
       </div>
       <div className="slide-arrows">
+        {index === 0 && <button className="orbit-toggle" onClick={() => setPaused(!paused)}
+          aria-label={paused ? "Play orbital animation" : "Pause orbital animation"}>
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true">
+            <path d={paused ? "M5 3v14l11-7z" : "M5 3h3v14H5zm7 0h3v14h-3z"}/>
+          </svg>
+        </button>}
         {[-1, 1].map(step => <button key={step} aria-label={step < 0 ? "Previous highlight" : "Next highlight"}
-          onClick={() => setIndex(current => (current + step + slides.length) % slides.length)}>
+          onClick={() => move(step)}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{transform:step < 0 ? "rotate(180deg)" : undefined}}>
             <path d="M3 12h17m-7-7 7 7-7 7"/>
           </svg>

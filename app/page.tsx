@@ -1,25 +1,45 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Horizon, Preview, Shelf, Opening, Workforce, Directory } from "@/components/Showcase";
-import { platforms } from "@/lib/site-content";
+import { siteOrigin } from "@/lib/site-url";
+import { COMPANY, platforms } from "@/lib/site-content";
 import "./showcase.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
-  title: { absolute: "Flurzi HQ — Software for work, stories and play" },
-  description: "Meet Flurzi, the technology company behind FlurziRush, EndNovel and Flurzi360.",
+  title: { absolute: "Flurzi HQ | Workforce Software, Digital Reading & Online Games" },
+  description: "Explore Flurzi360 for HR and workforce compliance, read serial fiction on EndNovel and play browser games on FlurziRush. Meet the UK company behind all three.",
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization", "@id": siteOrigin + "/#company",
+      name: "Flurzi HQ", alternateName: "Flurzi", legalName: COMPANY.legalName,
+      url: siteOrigin + "/", logo: siteOrigin + "/media/flurzi-icon.png",
+      foundingDate: "2025-08-11", sameAs: [COMPANY.record],
+    },
+    {
+      "@type": "WebSite", name: "Flurzi HQ", url: siteOrigin + "/",
+      publisher: {"@id": siteOrigin + "/#company"}, inLanguage: "en-GB",
+    },
+  ],
 };
 
 export default function Home() {
   return <div className="showcase">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{
+      __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+    }} />
     <Opening />
-    <section className="company-chapter">
+    <section className="company-chapter" id="company">
       <div className="company-art"><Horizon /></div>
       <div className="chapter-copy">
         <span className="caption">About Flurzi</span>
-        <h2>Different ideas.<br/>One <em>home.</em></h2>
-        <p>Flurzi is a UK technology company. Our teams build software for employers, publish serial fiction and bring games to the web.</p>
-        <p>Three of our seven platforms are live. The others are taking shape across film, commerce, financial planning and intelligent systems.</p>
+        <h2>The company<br/>behind the <em>apps.</em></h2>
+        <p>Flurzi is a UK software company. We build Flurzi360 for employers, EndNovel for readers and listeners, and FlurziRush for people who play online.</p>
+        <p>Our teams are also developing products for film, online shopping, financial planning and intelligent systems.</p>
         <Link className="text-link" href="/about">Our company</Link>
       </div>
     </section>
@@ -46,7 +66,7 @@ export default function Home() {
       <div className="chapter-copy">
         <span className="caption">EndNovel</span>
         <h2>Just one more<br/><em>chapter.</em></h2>
-        <p>Follow a story as it unfolds, chapter by chapter. Explore serial fiction and audiobooks, from fantasy and romance to science fiction.</p>
+        <p>Read a series as new chapters arrive or take an audiobook on your commute. Explore romance, fantasy and science fiction.</p>
         <div className="novel-actions">
           <a className="pill" href="https://endnovel-flurzi.com/stories" data-platform="endnovel" data-conversion="platform_access">Start reading</a>
           <Preview />
@@ -77,7 +97,7 @@ export default function Home() {
       <img className="scene" src="/showcase/london.webp" alt="" loading="lazy" />
       <div className="chapter-copy">
         <span className="caption">Contact Flurzi HQ</span>
-        <h2>What’s on<br/>your <em>mind?</em></h2>
+        <h2>Talk to <em>Flurzi.</em></h2>
         <p>Ask about a product, share feedback or talk to us about a project.</p>
         <a href="/contact" className="pill">Get in touch</a>
       </div>

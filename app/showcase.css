@@ -258,3 +258,63 @@
   .showcase *, .showcase *:before,.showcase *:after {animation:none!important; transition:none!important}
   .showcase button.motion-toggle {display:none}
 }
+
+/* The orbit sits behind the copy and follows the curve of the Earth. */
+.opening .routes {
+  position:absolute; width:68vw; right:-4vw; top:47%;
+  transform:translateY(-50%); pointer-events:none; z-index:-1;
+  mask-image:linear-gradient(90deg,transparent,#000 34%);
+}
+.light-trail {stroke-dasharray:4 110; stroke-linecap:round; animation:orbit-flight 8s linear infinite; filter:drop-shadow(0 0 5px #80ceff)}
+.beacon {filter:drop-shadow(0 0 6px #72cdff)}
+.pulse {animation:beacon-wave 4s ease-out infinite; transform-box:fill-box; transform-origin:center}
+@keyframes orbit-flight {from {stroke-dashoffset:8} to {stroke-dashoffset:-106}}
+@keyframes beacon-wave {from {scale:.4; opacity:1} to {scale:2.7; opacity:0}}
+.opening h1 {font-size:clamp(78px,8.4vw,164px); letter-spacing:-.055em}
+.opening h1 em {display:inline-block; animation:line-in .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes line-in {from {clip-path:inset(0 100% -20% 0); translate:28px 0} to {clip-path:inset(0 -10% -20% 0)}}
+.opening .scene {animation:arrival 1.5s ease-out both, drift 32s ease-in-out infinite alternate 1.5s}
+@keyframes drift {to {scale:1.09; translate:-1.5% 1%}}
+.opening[data-paused=true] * {animation-play-state:paused}
+.opening-copy p {max-width:23em; color:#edf3fc}
+.hero-links {display:flex; gap:32px; align-items:center}
+.story-link {border-bottom:1px solid #ffffff85; font-weight:520; padding-block:4px}
+.story-link:hover {border-color:white}
+.scroll-cue-link {display:inline-flex; gap:12px; font-size:14px; align-items:center}
+.scroll-cue-link span {display:block; width:1px; height:38px; background:#ffffff45; overflow:hidden}
+.scroll-cue-link span:before {content:""; display:block; width:1px; height:60%; background:white; animation:scroll-light 2s infinite}
+@keyframes scroll-light {from {translate:0 -100%} to {translate:0 180%}}
+.slide-list {width:55%}
+.slide-arrows button {transition:background .25s,color .25s}
+.showcase-header.editorial-header:not(.on-dark) {backdrop-filter:blur(20px); background:#050f20ed}
+.showcase-header .hq-contact {background:white; color:#060e1e}
+.showcase-header .hq-contact:hover {background:#dcf99c}
+.showcase-header .primary-links {font-size:16px; font-weight:480}
+.showcase-header .primary-links a:after {background:#c2ed67; height:2px}
+.showcase-header .hq-logo img {transition:rotate .5s}
+.showcase-header .hq-logo:hover img {rotate:12deg}
+@media(min-width:761px) and (max-width:1050px) {
+  .scroll-cue-link {display:none}
+  .slide-list {width:68%}
+  .opening .routes {top:50%; width:83vw; right:-14%}
+}
+@media(max-width:760px) {
+  .opening h1 {font-size:min(12.3vw,80px)}
+  .hero-links {gap:22px}
+  .story-link {font-size:15px}
+  .opening .routes {width:125vw; top:30%; right:-16%; opacity:.8; mask-image:linear-gradient(to bottom,black 35%,transparent 70%)}
+  .opening-copy p {max-width:21em}
+  .scroll-cue-link {position:absolute; bottom:70px; font-size:13px}
+  .slide-arrows button {width:38px; height:38px}
+  .slide-arrows {gap:7px}
+  .scroll-cue-link span {height:32px}
+  .opening {padding-bottom:160px}
+}
+@media(max-width:370px) {
+  .opening .pill {padding:13px 16px; gap:10px}
+  .hero-links {gap:16px}
+  .scroll-cue-link {gap:6px; font-size:12px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .opening .orbit-toggle,.light-trail,.pulse {display:none}
+}
