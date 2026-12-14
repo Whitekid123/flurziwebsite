@@ -58,8 +58,8 @@ export const platforms:Platform[]=[
     "category": "Workforce technology",
     "sector": "Business",
     "audience": "Businesses, HR teams and workforce administrators",
-    "url": "https://app.sponsorsafe-hr.com/signup",
-    "linkLabel": "Register for Version 1",
+    "url": "https://app.flurzi360.com/signup",
+    "linkLabel": "Create an account",
     "image": "/media/flurzi360-brand.webp",
     "imageCaption": "Flurzi360 · Brand identity",
     "brandArtwork": {"thumbnail":"/media/flurzi360-preview.webp","thumbnailWidth":800,"thumbnailHeight":334,"mobileArtwork":"/media/flurzi360-mobile","width":1600,"height":667,"background":"#fbfcfd"},
@@ -68,7 +68,7 @@ export const platforms:Platform[]=[
     "status": "Version 1 available",
     "stage": "expansion",
     "summary": "A global business workforce platform built around HR, compliance and operational oversight.",
-    "description": "Flurzi360 is the new identity of SponsorSafe HR. Version 1 remains available through the existing workforce platform, while the broader Flurzi360 business platform continues to develop. The current release focuses on workforce compliance administration and employee record management; wider HR, finance and operational capabilities are still in development and should not be described as live unless confirmed.",
+    "description": "Flurzi360 helps HR teams manage employee records, organise documents and track compliance. It brings workforce administration and sponsorship records together in one place.",
     "features": [
       {
         "title": "Employee records & documents",
@@ -91,9 +91,9 @@ export const platforms:Platform[]=[
         "release": "development"
       }
     ],
-    "note": "Register directly through the existing SponsorSafe HR application while the Flurzi360 identity is introduced. No mandatory demonstration or sales call is required. The intended permanent domain is flurzi360.com, but the current application URLs remain in place until the new environment is deployed and tested. Flurzi360 is business software, not a recruitment or visa sponsorship service.",
+    "note": "Flurzi360 was formerly called SponsorSafe HR. It is business software for employers, not a recruitment or visa sponsorship service.",
     "enquiry": "Flurzi360 business enquiry",
-    "loginUrl": "https://app.sponsorsafe-hr.com/login"
+    "loginUrl": "https://app.flurzi360.com/login"
   },
   {
     "slug": "commit",
@@ -174,35 +174,40 @@ export const platforms:Platform[]=[
     "category": "Gaming & interaction",
     "sector": "Entertainment",
     "audience": "Players seeking accessible gaming and interactive entertainment",
-    "url": "",
-    "linkLabel": "",
+    "url": "https://www.flurzirush.com/",
+    "linkLabel": "Explore games",
     "image": "/media/flurzirush-brand.webp",
-    "imageCaption": "FlurziRush · Brand artwork; platform under development",
-    "brandArtwork": {"thumbnail":"/media/flurzirush-thumb.webp","width":1000,"height":1000,"background":"#000000"},
+    "imageCaption": "FlurziRush · Browser games",
+    "brandArtwork": {
+      "thumbnail": "/media/flurzirush-thumb.webp",
+      "width": 1000,
+      "height": 1000,
+      "background": "#000000"
+    },
     "colour": "#e5ebbe",
     "accent": "#65771b",
-    "status": "Under development",
-    "stage": "development",
-    "summary": "Gaming and interactive entertainment, with room for future community experiences.",
-    "description": "Previously known as PlayVault, FlurziRush is being developed for accessible gaming across web and mobile. The direction includes younger audiences as well as a broader player community, with a focus on discovery and personalisation.",
+    "status": "Live on the web",
+    "stage": "operational",
+    "summary": "Browse and play games in your browser, from quick puzzles to multiplayer matches.",
+    "description": "FlurziRush brings racing, sports, adventure and puzzle games together in one place. Pick a world to explore or jump straight into the game library.",
     "features": [
       {
-        "title": "Play & discovery",
-        "body": "Planned areas include games, discovery, recommendations, player profiles and personalisation.",
-        "release": "development"
+        "title": "Find a game",
+        "body": "Browse the catalogue by genre or search for a favourite title.",
+        "release": "v1"
       },
       {
-        "title": "Web & mobile",
-        "body": "The roadmap includes web, iOS and Android experiences, supported by advertising and rewarded-ad options.",
-        "release": "development"
+        "title": "Play online",
+        "body": "Open games directly in your browser.",
+        "release": "v1"
       },
       {
-        "title": "Future community",
-        "body": "Community, streamer, follower and live-interaction features are future directions, not available launch features.",
-        "release": "development"
+        "title": "Multiplayer",
+        "body": "Find games you can play with others in the multiplayer collection.",
+        "release": "v1"
       }
     ],
-    "note": "FlurziRush is under development. The initial launch is not intended to pay users cash for playing. The PlayVault identity was renamed FlurziRush in October 2026.",
+    "note": "FlurziRush was previously called PlayVault. Game availability and controls vary by title.",
     "enquiry": "FlurziRush enquiry"
   },
   {
@@ -268,5 +273,5 @@ export const platforms:Platform[]=[
     "enquiry": "Flurzi Cinema enquiry"
   }
 ];
-export const directions=[{title:"Business & workforce",body:"Tools for organisations, people and commerce. Flurzi360 has an available Version 1 and a broader workforce programme in development. FlurziX explores trust, verification, inspection and traceability in commerce.",slugs:["flurzi360","flurzix"]},{title:"Culture & entertainment",body:"Stories people return to and new ways to play and watch. EndNovel is operational; FlurziRush and Flurzi Cinema are in development.",slugs:["endnovel","flurzirush","cinema"]},{title:"Financial commitments",body:"A structured approach to savings and financial commitments through Flurzi Commit, with financial integrations pending.",slugs:["commit"]},{title:"Intelligent technology",body:"Intelligent technology systems and supporting infrastructure through the development of Flurzi Cortex.",slugs:["cortex"]}];
+export const directions=[{title:"Business & workforce",body:"Tools for organisations, people and commerce. Flurzi360 has an available Version 1 and a broader workforce programme in development. FlurziX explores trust, verification, inspection and traceability in commerce.",slugs:["flurzi360","flurzix"]},{title:"Culture & entertainment",body:"Stories people return to and new ways to play and watch. EndNovel and FlurziRush are live. Flurzi Cinema is in development.",slugs:["endnovel","flurzirush","cinema"]},{title:"Financial commitments",body:"A structured approach to savings and financial commitments through Flurzi Commit, with financial integrations pending.",slugs:["commit"]},{title:"Intelligent technology",body:"Intelligent technology systems and supporting infrastructure through the development of Flurzi Cortex.",slugs:["cortex"]}];
 export const ventures=platforms.filter(p=>p.stage==="development").map(p=>({...p,areas:p.features.map(f=>f.title)}));

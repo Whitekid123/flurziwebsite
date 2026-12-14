@@ -7,6 +7,13 @@ import {gsap} from "gsap";
 import {SITE_LINKS,platforms} from "@/lib/site-content";
 export default function SiteHeader(){
  const path=usePathname();
+ const home=path==="/";
+ const links=home ? [
+   {href:"/products",label:"Products"},
+   {href:"/about",label:"Company"},
+   {href:"/innovation",label:"Innovation"},
+   {href:"/partnerships",label:"Partnerships"},
+ ] : SITE_LINKS;
  const [open,setOpen]=useState(false),[scrolled,setScrolled]=useState(false);
  const button=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),backdrop=useRef<HTMLDivElement>(null),closing=useRef(false);
  const close=useCallback((immediate=false)=>{
@@ -37,9 +44,10 @@ export default function SiteHeader(){
   window.addEventListener("keydown",key);
   return()=>{ctx.revert();gsap.killTweensOf([panel.current,backdrop.current]);closing.current=false;outside.forEach((el,i)=>{el.inert=previous[i];});document.body.style.overflow=old;window.__lenis?.start();window.removeEventListener("keydown",key);button.current?.focus({preventScroll:true});};
  },[open,close]);
- return <header className={"editorial-header "+(dark?"on-dark":"")+(open?" menu-open":"")} style={open?{backdropFilter:"none",WebkitBackdropFilter:"none"}:undefined}>
-  <Link href="/" className="wordmark" aria-label="FLURZIHQ home" tabIndex={open?-1:0} onClick={()=>close(true)}><Brand/></Link>
-  <nav className="primary-links" aria-label="Main navigation">{SITE_LINKS.map(l=><Link href={l.href} key={l.href} aria-current={path===l.href||path.startsWith(l.href+"/")?"page":undefined}>{l.label}</Link>)}</nav>
+ return <header className={"editorial-header "+(home?"showcase-header ":"")+(dark?"on-dark":"")+(open?" menu-open":"")} style={open?{backdropFilter:"none",WebkitBackdropFilter:"none"}:undefined}>
+  <Link href="/" className="wordmark" aria-label="FLURZIHQ home" tabIndex={open?-1:0} onClick={()=>close(true)}>{home ? <span className="hq-logo"><img src="/showcase/icon.webp" width="34" height="34" alt=""/>Flurzi<sup>HQ</sup></span> : <Brand/>}</Link>
+  <nav className="primary-links" aria-label="Main navigation">{links.map(l=><Link href={l.href} key={l.href} aria-current={path===l.href||path.startsWith(l.href+"/")?"page":undefined}>{l.label}</Link>)}</nav>
+  {home && <Link className="hq-contact" href="/contact">Get in touch <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></Link>}
   <button type="button" className="editorial-menu-button" ref={button} aria-expanded={open} aria-controls="site-menu" onClick={()=>open?close():setOpen(true)}><span>{open?"Close":"Menu"}</span><span className={open?"menu-bars expanded":"menu-bars"} aria-hidden="true"><i/><i/></span></button>
   {open&&<><div ref={backdrop} className="menu-backdrop" aria-hidden="true" onClick={()=>close()}/><div className="editorial-menu" id="site-menu" ref={panel} data-lenis-prevent>
    <nav aria-label="Expanded navigation">{[{href:"/",label:"Home"},...SITE_LINKS].map(l=><Link key={l.href} href={l.href} onClick={()=>close(true)} aria-current={path===l.href?"page":undefined}><span className="menu-link-label">{l.label}</span><span className="menu-link-arrow" aria-hidden="true">↗</span></Link>)}</nav>
