@@ -1,5 +1,6 @@
 "use client";
 
+import { Flight, Loop } from "./Motion";
 import { useEffect, useRef, useState } from "react";
 
 export function Horizon() {
@@ -115,7 +116,8 @@ export function Opening() {
     }}
     aria-label="Flurzi highlights" aria-roledescription="carousel">
     <img key={slide.image} className="scene" src={slide.image} fetchPriority="high" alt="" />
-    {index === 0 && <Orbit />}
+    {index === 0 && <><Flight paused={paused}/><Orbit /></>}
+    {index === 2 && <Loop />}
     <div className="opening-copy" key={slide.name} aria-live="polite">
       <h1>{slide.title} <br/><em>{slide.accent}</em></h1>
       <p>{slide.copy}</p>
@@ -201,21 +203,28 @@ export function Directory({items}: {items: DirectoryItem[]}) {
 const books = [
   ["lunar-heiress", "Lunar Heiress", "Romance"],
   ["the-last-library-under-dawn", "The Last Library Under Dawn", "Fantasy"],
-  ["system-atlas", "System Atlas", "Science fiction"],
+  ["system-atlas", "System Atlas", "LitRPG"],
+  ["clock", "The Clockwork Saint", "Steampunk"],
+  ["neon", "Neon Crown of the Empty Sea", "Science fiction"],
 ];
 
 export function Shelf() {
   const [selected, setSelected] = useState(1);
-  return <div>
+  return <div className="collection">
+    <h2>Featured <em>stories.</em></h2>
     <div className="books" role="group" aria-label="Featured books">
       {books.map(([slug,title], index) => {
         const slot = (index - selected + books.length) % books.length;
-        return <button key={slug} data-slot={["centre","right","left"][slot]} aria-pressed={index === selected}
+        return <button key={slug} data-slot={["centre","right","far-right","far-left","left"][slot]} aria-pressed={index === selected}
           onClick={() => setSelected(index)}>
           <img loading="lazy" src={"/showcase/" + slug + ".webp"} alt={title} />
         </button>;
       })}
     </div>
-    <div className="shelf-label" aria-live="polite">{books[selected][1]} · {books[selected][2]}</div>
+    <div className="book-nav">
+      <button aria-label="Previous book" onClick={() => setSelected((selected+books.length-1)%books.length)}>←</button>
+      <div className="shelf-label" aria-live="polite">{books[selected][1]} · {books[selected][2]}</div>
+      <button aria-label="Next book" onClick={() => setSelected((selected+1)%books.length)}>→</button>
+    </div>
   </div>;
 }

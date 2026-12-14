@@ -1,3 +1,4 @@
+import { Loop, Race } from "@/components/Motion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Horizon, Preview, Shelf, Opening, Workforce, Directory } from "@/components/Showcase";
@@ -50,6 +51,7 @@ export default function Home() {
       </nav>
     </section>
     <section id="rush" className="rush-chapter">
+      <Race />
       <img className="scene" src="/showcase/rush.webp" loading="lazy" alt="" />
       <div className="chapter-copy">
         <span className="caption">FlurziRush</span>
@@ -63,6 +65,7 @@ export default function Home() {
       </nav>
     </section>
     <section id="novel" className="novel-chapter">
+      <Loop />
       <div className="chapter-copy">
         <span className="caption">EndNovel</span>
         <h2>Just one more<br/><em>chapter.</em></h2>
@@ -72,6 +75,9 @@ export default function Home() {
           <Preview />
         </div>
       </div>
+    </section>
+    <section className="library" aria-label="EndNovel collection">
+      <Loop phone />
       <Shelf />
     </section>
     <Workforce />

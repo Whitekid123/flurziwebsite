@@ -318,3 +318,71 @@
 @media(prefers-reduced-motion:reduce) {
   .opening .orbit-toggle,.light-trail,.pulse {display:none}
 }
+
+.flight {position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1; mix-blend-mode:screen}
+.opening .flight {mask-image:linear-gradient(125deg,#000,transparent 42%,#000 69%)}
+.rush-chapter .flight {mask-image:linear-gradient(90deg,#000,transparent 21%,transparent 43%,#000 68%)}
+.rush-chapter button.motion-toggle {top:110px; bottom:auto}
+.story-film {position:absolute; inset:0; z-index:-2}
+.showcase .story-film video,.showcase .reader-film video {
+  display:block; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover;
+}
+.story-film video {object-position:67% center}
+.story-film:after {content:""; position:absolute; inset:0; background:linear-gradient(90deg,#080400ed, #090502ab 36%,transparent 71%); pointer-events:none}
+.story-film button.motion-toggle {z-index:1}
+.opening .story-film {z-index:-1}
+.opening .story-film button.motion-toggle {top:104px; bottom:auto}
+.novel-chapter {min-height:max(700px,94svh); background:#080503}
+.novel-chapter:before {display:none}
+.library {
+  background:radial-gradient(ellipse at 67% 70%,#482609,transparent 52%),#0c0805;
+  border-top:1px solid #ffd28833; color:#fff4df;
+  display:grid; grid-template-columns:30% 1fr; align-items:center; gap:6vw;
+  padding:clamp(64px,7vw,130px) var(--edge); overflow:hidden;
+}
+.reader-film {position:relative; aspect-ratio:432/658; border-radius:20px; overflow:hidden; width:100%; max-width:432px; margin:auto}
+.reader-film button.motion-toggle {bottom:18px; right:18px}
+.collection {text-align:center}
+.collection h2 {font-size:clamp(40px,4.6vw,86px)}
+.collection em {color:#f2c488}
+.collection .books {height:clamp(305px,31vw,570px); padding:0}
+.collection .books button {position:absolute; width:32%; margin:0; transition:transform .75s cubic-bezier(.2,.78,.25,1), translate .4s, filter .5s}
+.collection .books button[data-slot="centre"] {transform:translateZ(35px); z-index:3}
+.collection .books button[data-slot="right"] {transform:translate3d(59%,0,-40px) rotateY(-24deg); z-index:2}
+.collection .books button[data-slot="left"] {transform:translate3d(-59%,0,-40px) rotateY(24deg); z-index:2}
+.collection .books button[data-slot="far-right"] {transform:translate3d(118%,0,-145px) rotateY(-40deg)}
+.collection .books button[data-slot="far-left"] {transform:translate3d(-118%,0,-145px) rotateY(40deg)}
+.collection .books button:not([aria-pressed=true]):not(:hover) {filter:brightness(.76)}
+.collection .shelf-label {padding:0; min-height:2.6em}
+@media(prefers-reduced-motion:no-preference) {
+  .opening:has(.flight) .scene {animation:approach 2.4s cubic-bezier(.12,.68,.22,1) both, drift 24s ease-in-out infinite alternate 2.4s}
+  @keyframes approach {from {transform:scale(1.52) rotate(-9deg); opacity:.24}}
+  @supports (animation-timeline:view()) {
+    .library {view-timeline:--library}
+    .library .reader-film,.collection .books button {
+      animation:project linear both; animation-timeline:--library; animation-range:entry 5% entry 80%;
+    }
+    .collection .books button[data-slot="right"],.collection .books button[data-slot="left"] {animation-range:entry 12% entry 67%}
+    .collection .books button[data-slot="centre"] {animation-range:entry 23% entry 78%}
+    .library .reader-film {--launch:-24vw}
+    @keyframes project {from {translate:var(--launch,26vw) 16vh; rotate:y 48deg; opacity:0}}
+  }
+}
+@media(max-width:760px) {
+  .novel-chapter {display:flex; align-items:flex-end; min-height:880px; padding-bottom:58px}
+  .story-film video {height:62%!important; object-position:72% center}
+  .story-film:after {background:linear-gradient(transparent 26%,#080503 61%)}
+  .story-film button.motion-toggle,.opening .story-film button.motion-toggle,.rush-chapter button.motion-toggle {top:86px; bottom:auto}
+  .opening:has(.story-film) {background:#080503}
+  .rush-chapter .flight {height:63%; mask-image:linear-gradient(black,transparent)}
+  .library {grid-template-columns:1fr; gap:28px}
+  .collection {grid-row:1}
+  .collection .books {height:56vw}
+  .collection .books button {width:34%}
+  .reader-film {width:min(80vw,330px)}
+  .collection .shelf-label {font-size:15px}
+}
+.book-nav {display:grid; grid-template-columns:44px 1fr 44px; gap:10px; align-items:center}
+.book-nav button {width:44px; height:44px; font:22px/1 Arial; border:1px solid #ffe5ba88; border-radius:50%}
+.book-nav button:hover {background:#ffe5ba; color:#1c0b07}
+.book-nav .shelf-label {min-height:auto}
