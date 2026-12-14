@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Horizon, Preview, Shelf, Opening, Workforce, Directory } from "@/components/Showcase";
 import { platforms } from "@/lib/site-content";
-import { Horizon, Preview } from "@/components/Showcase";
 import "./showcase.css";
 
 export const metadata: Metadata = {
@@ -10,56 +10,76 @@ export const metadata: Metadata = {
   description: "Meet Flurzi, the technology company behind FlurziRush, EndNovel and Flurzi360.",
 };
 
-const products = [
-  { slug: "flurzirush", image: "/showcase/rush.webp", action: "Play games",
-    copy: "Jump into a race, solve a puzzle or challenge a friend, right in your browser." },
-  { slug: "endnovel", image: "/flagship/assets/endnovel-art.webp", action: "Start reading",
-    copy: "Discover serial fiction and audiobooks, then pick up where you left off." },
-  { slug: "flurzi360", image: "/showcase/records.webp", action: "Visit Flurzi360",
-    copy: "Manage employee records, documents and sponsorship checks in one workspace." },
-];
-
-function Arrow({ down = false }) {
-  return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    strokeWidth="1.7" aria-hidden="true" style={{ transform: down ? "rotate(90deg)" : "rotate(-45deg)" }}>
-    <path d="M3 12h17m-7-7 7 7-7 7" />
-  </svg>;
-}
-
 export default function Home() {
   return <div className="showcase">
-    <section className="horizon">
-      <Horizon />
-      <div className="opening-copy">
-        <h1>One company.<br/><span>Many worlds.</span></h1>
-        <p>Flurzi builds apps for the way we work, the stories we read and the games we play.</p>
-        <div className="opening-actions">
-          <a href="#products">Explore products <Arrow down /></a>
-          <Link href="/about">Our company <Arrow /></Link>
-        </div>
+    <Opening />
+    <section className="company-chapter">
+      <div className="company-art"><Horizon /></div>
+      <div className="chapter-copy">
+        <span className="caption">About Flurzi</span>
+        <h2>Different ideas.<br/>One <em>home.</em></h2>
+        <p>Flurzi is a UK technology company. Our teams build software for employers, publish serial fiction and bring games to the web.</p>
+        <p>Three of our seven platforms are live. The others are taking shape across film, commerce, financial planning and intelligent systems.</p>
+        <Link className="text-link" href="/about">Our company</Link>
       </div>
     </section>
-    <section id="products" className="lineup">
-      <div className="lineup-title">
-        <h2>Our products</h2>
-        <Link href="/products">View all platforms <Arrow /></Link>
+    <section id="products" className="live-intro">
+      <h2>Explore our <em>products.</em></h2>
+      <nav aria-label="Jump to a live product">
+        <a href="#rush">FlurziRush</a><a href="#novel">EndNovel</a><a href="#work">Flurzi360</a>
+      </nav>
+    </section>
+    <section id="rush" className="rush-chapter">
+      <img className="scene" src="/showcase/rush.webp" loading="lazy" alt="" />
+      <div className="chapter-copy">
+        <span className="caption">FlurziRush</span>
+        <h2>Pick a game.<br/>Jump <em>in.</em></h2>
+        <p>Race through city streets, take on a friend or settle into a puzzle. Play straight from your browser.</p>
+        <a className="pill" href="https://www.flurzirush.com/" data-platform="flurzirush" data-conversion="platform_access">Play games</a>
       </div>
-      <div className="product-row">
-        {products.map(({slug, image, action, copy}) => {
-          const product = platforms.find(item => item.slug === slug)!;
-          const url = slug === "flurzi360" ? "https://flurzi360.com/" : product.url;
-          return <article key={slug} className={slug}>
-            <div className="product-frame">
-              <a href={url} aria-label={action} data-platform={slug} data-conversion="platform_access">
-                <img src={image} alt="" loading="lazy" />
-              </a>
-              {slug === "endnovel" && <Preview />}
-            </div>
-            <h3><Link href={'/products/' + slug}>{product.name}</Link></h3>
-            <p>{copy}</p>
-            <a href={url} data-platform={slug} data-conversion="platform_access">{action} <Arrow /></a>
-          </article>;
-        })}
+      <nav className="genres" aria-label="Browse games by genre">
+        {["Racing","Adventure","Puzzle","Sports","Multiplayer"].map(genre =>
+          <a key={genre} href={"https://www.flurzirush.com/#browse/" + genre.toLowerCase()}>{genre}</a>)}
+      </nav>
+    </section>
+    <section id="novel" className="novel-chapter">
+      <div className="chapter-copy">
+        <span className="caption">EndNovel</span>
+        <h2>Just one more<br/><em>chapter.</em></h2>
+        <p>Follow a story as it unfolds, chapter by chapter. Explore serial fiction and audiobooks, from fantasy and romance to science fiction.</p>
+        <div className="novel-actions">
+          <a className="pill" href="https://endnovel-flurzi.com/stories" data-platform="endnovel" data-conversion="platform_access">Start reading</a>
+          <Preview />
+        </div>
+      </div>
+      <Shelf />
+    </section>
+    <Workforce />
+    <Directory items={platforms.map(({slug, name, category, status, stage}) => ({slug, name, category, status, stage}))} />
+    <section className="connections">
+      <h2>Inside <em>Flurzi.</em></h2>
+      <div>
+        <Link href="/innovation">
+          <img src="/showcase/technology.webp" alt="" loading="lazy" />
+          <span>Technology &amp; innovation</span>
+          <h3>What we’re building</h3>
+          <strong className="text-link">Explore our technology</strong>
+        </Link>
+        <Link href="/partnerships">
+          <img src="/showcase/partners.webp" alt="" loading="lazy" />
+          <span>Partnerships</span>
+          <h3>Work with our teams</h3>
+          <strong className="text-link">Explore partnerships</strong>
+        </Link>
+      </div>
+    </section>
+    <section className="invitation">
+      <img className="scene" src="/showcase/london.webp" alt="" loading="lazy" />
+      <div className="chapter-copy">
+        <span className="caption">Contact Flurzi HQ</span>
+        <h2>What’s on<br/>your <em>mind?</em></h2>
+        <p>Ask about a product, share feedback or talk to us about a project.</p>
+        <a href="/contact" className="pill">Get in touch</a>
       </div>
     </section>
   </div>;
