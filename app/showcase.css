@@ -386,3 +386,69 @@
 .book-nav button {width:44px; height:44px; font:22px/1 Arial; border:1px solid #ffe5ba88; border-radius:50%}
 .book-nav button:hover {background:#ffe5ba; color:#1c0b07}
 .book-nav .shelf-label {min-height:auto}
+
+@font-face {font-family:Manrope; src:url(/fonts/manrope.woff2) format("woff2"); font-weight:200 800; font-display:swap}
+@font-face {font-family:"Instrument Serif"; src:url(/fonts/instrument-serif.woff2) format("woff2"); font-style:italic; font-display:swap}
+.showcase,.showcase-header,.studio-site:has(.showcase) .corporate-footer {font-family:Manrope,Arial,sans-serif}
+.showcase :is(h1,h2,h3) {font-weight:560; letter-spacing:-.065em}
+.showcase em {font:italic 1.15em/.92 "Instrument Serif",Georgia,serif; letter-spacing:-.035em}
+.showcase .caption {font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase}
+.opening h1 {font-size:min(7.55vw,146px); line-height:1.03}
+.opening-copy p {font-weight:460;font-size:clamp(17px,1.4vw,25px);max-width:24em; line-height:1.55}
+.opening .emblem {
+  position:absolute; width:min(43vw,76svh); aspect-ratio:1; right:3%; top:48%; transform:translateY(-50%);
+  border-radius:50%; background:radial-gradient(closest-side,#359cff40,transparent);
+  cursor:pointer; overflow:hidden;
+}
+.emblem:active {cursor:pointer}
+.emblem canvas {position:absolute; inset:0; width:100%; height:100%; opacity:0}
+.emblem .still-mark {position:absolute; width:171%; max-width:none; left:-74%; top:2%; animation:levitate 4s infinite}
+.emblem:enabled .still-mark {display:none}
+.emblem:disabled {cursor:default}
+.opening .routes {opacity:.68}
+.opening .hero-links {position:relative}
+@media(max-width:760px) {
+  .opening h1 {font-size:min(11.8vw,76px)}
+  .opening:has(.emblem) {padding-top:clamp(268px,37svh,410px); align-items:flex-start}
+  .opening .emblem {width:min(72vw,37svh); top:calc(45px + min(36vw,18.5svh));right:50%; transform:translate(50%,-50%)}
+  .opening-copy p {font-size:clamp(16px,4.25vw,19px); margin:18px 0 24px}
+  .opening .pill {font-size:15px}
+  .opening .story-link {font-size:14px}
+  .opening .slide-list button {font-size:clamp(11px,3.12vw,16px)}
+}
+
+.product-fold {display:flex; gap:8px; height:clamp(390px,42vw,760px); perspective:1100px}
+.product-fold a {
+  flex:1; position:relative; min-width:0; overflow:hidden; border-radius:14px; background:#060f20;
+  transition:flex .65s cubic-bezier(.2,.8,.25,1);
+}
+.product-fold img {width:100%; height:100%; object-fit:cover; object-position:62% 45%; transition:scale .8s}
+.product-fold a:nth-child(2) {margin-block:8% -4%}
+.product-fold a:nth-child(2) img {object-position:69% center}
+.product-fold a:last-child img {object-position:83% center}
+.product-fold a:after {content:"";position:absolute; inset:0; background:linear-gradient(transparent 56%,#040914ed)}
+.product-fold span {position:absolute; z-index:1; color:white; bottom:24px; left:50%; translate:-50%; font-size:clamp(14px,1.35vw,21px); letter-spacing:-.04em; font-weight:620}
+@media(min-width:1050px) and (hover:hover) {
+  .product-fold a:is(:hover,:focus-visible) {flex:1.85}
+  .product-fold a:hover img {scale:1.08}
+}
+@media(max-width:760px) {
+  .product-fold {height:95vw; max-height:580px; gap:5px}
+  .product-fold span {font-size:clamp(12px,3.45vw,18px)}
+}
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference){
+    .product-fold {view-timeline:--fold}
+    .product-fold a {animation:fold-open linear both; animation-timeline:--fold; animation-range:entry 0% entry 68%}
+    .product-fold a:nth-child(2) {animation-range:entry 9% entry 78%}
+    .product-fold a:last-child {animation-range:entry 18% entry 88%}
+    @keyframes fold-open {
+      from {transform:translate3d(8vw,30vh,-340px) rotateY(-86deg) rotateX(32deg); opacity:0}
+      45% {opacity:1}
+      to {transform:none}
+    }
+    .rush-chapter,.novel-chapter {animation:screen-open linear both; animation-timeline:view();animation-range:entry 0% entry 60%}
+    @keyframes screen-open {from {clip-path:inset(0 11% round 40px)} to {clip-path:inset(0)}}
+  }
+}
+.emblem:disabled canvas {visibility:hidden}

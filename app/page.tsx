@@ -1,7 +1,7 @@
 import { Loop, Race } from "@/components/Motion";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Horizon, Preview, Shelf, Opening, Workforce, Directory } from "@/components/Showcase";
+import { Preview, Shelf, Opening, Workforce, Directory } from "@/components/Showcase";
 import { siteOrigin } from "@/lib/site-url";
 import { COMPANY, platforms } from "@/lib/site-content";
 import "./showcase.css";
@@ -35,12 +35,21 @@ export default function Home() {
     }} />
     <Opening />
     <section className="company-chapter" id="company">
-      <div className="company-art"><Horizon /></div>
+      <nav className="product-fold" aria-label="Explore the three live apps">
+        {[
+          ["work","Flurzi360","workflow"],
+          ["novel","EndNovel","library"],
+          ["rush","FlurziRush","rush"]
+        ].map(([id,name,art]) => <a href={"#"+id} key={id}>
+          <img src={"/showcase/"+art+".webp"} loading="lazy" alt="" />
+          <span>{name}</span>
+        </a>)}
+      </nav>
       <div className="chapter-copy">
         <span className="caption">About Flurzi</span>
         <h2>The company<br/>behind the <em>apps.</em></h2>
-        <p>Flurzi is a UK software company. We build Flurzi360 for employers, EndNovel for readers and listeners, and FlurziRush for people who play online.</p>
-        <p>Our teams are also developing products for film, online shopping, financial planning and intelligent systems.</p>
+        <p>Founded in 2025, Flurzi is a UK software company. Our three live products help employers manage their teams, readers follow a series and players find their next game.</p>
+        <p>We’re developing four more platforms for film, online shopping, financial planning and intelligent systems.</p>
         <Link className="text-link" href="/about">Our company</Link>
       </div>
     </section>

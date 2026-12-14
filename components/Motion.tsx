@@ -111,3 +111,32 @@ export function Race() {
       aria-label={paused ? "Play racing lights" : "Pause racing lights"}>{paused ? "▶" : "Ⅱ"}</button>
   </>;
 }
+
+export function Emblem(){
+  const ref=useRef<HTMLCanvasElement>(null);
+  const [ready,setReady]=useState(false);
+  useEffect(()=>{
+    const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+    let cleanup:(()=>void)|undefined;
+    let revision=0;
+    function update(){
+      const version=++revision;
+      cleanup?.();
+      cleanup=undefined;
+      setReady(false);
+      if(reduce.matches) return;
+      import("./emblem").then(({mountEmblem})=>{
+        if(version!==revision||!ref.current) return;
+        cleanup=mountEmblem(ref.current);
+        setReady(true);
+      }).catch(()=>setReady(false));
+    }
+    update();
+    reduce.addEventListener("change",update);
+    return ()=>{revision++;cleanup?.();reduce.removeEventListener("change",update)};
+  },[]);
+  return <button className="emblem" aria-label="Spin the Flurzi logo" disabled={!ready}>
+    <span className="still-mark" aria-hidden="true"><img src="/showcase/mark.webp" alt="" /><span className="cut-crystal"/></span>
+    <canvas ref={ref} />
+  </button>;
+}
