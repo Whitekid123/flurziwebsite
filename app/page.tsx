@@ -1,4 +1,4 @@
-import { Loop, Race } from "@/components/Motion";
+import { Loop, Race, CrystalPanel } from "@/components/Motion";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Preview, Shelf, Opening, Workforce, Directory } from "@/components/Showcase";
@@ -36,8 +36,8 @@ export default function Home() {
     <Opening />
     <section className="company-chapter" id="company">
       <nav className="product-fold" aria-label="Explore the three live apps">
+        <CrystalPanel />
         {[
-          ["work","Flurzi360","workflow"],
           ["novel","EndNovel","library"],
           ["rush","FlurziRush","rush"]
         ].map(([id,name,art]) => <a href={"#"+id} key={id}>

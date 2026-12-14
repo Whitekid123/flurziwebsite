@@ -140,3 +140,32 @@ export function Emblem(){
     <canvas ref={ref} />
   </button>;
 }
+
+export function CrystalPanel() {
+  const [paused,setPaused] = useState(false);
+  return <div className="crystal-panel" data-paused={paused}>
+    <a href="#work">
+      <div className="crystal-stage" aria-hidden="true">
+        <div className="crystal-shadow" />
+        <div className="crystal-ring" />
+        <div className="crystal-hop">
+          <svg viewBox="70 70 346 330">
+            <defs>
+              <clipPath id="flurzi360-outline">
+                <path clipRule="evenodd" d="M72 236 110 138 188 71 326 84 414 171 414 296 353 366 304 396 170 398 148 385 84 321Z M173 226 199 285 274 341 332 315 319 194 295 148 236 169Z" />
+              </clipPath>
+            </defs>
+            <image href="/media/flurzi360-mark.webp" width="480" height="480" clipPath="url(#flurzi360-outline)" />
+          </svg>
+        </div>
+      </div>
+      <span>Flurzi360</span>
+    </a>
+    <button className="motion-toggle" onClick={()=>setPaused(!paused)}
+      aria-label={paused ? "Play crystal animation" : "Pause crystal animation"}>
+      <svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true">
+        <path d={paused ? "M5 3v14l11-7z" : "M5 3h3v14H5zm7 0h3v14h-3z"}/>
+      </svg>
+    </button>
+  </div>;
+}
