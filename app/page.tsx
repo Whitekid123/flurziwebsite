@@ -1,3 +1,7 @@
+import {artworkSrc} from "@/lib/podcast/artwork";
+import Image from "next/image";
+import FoundingPhilosophy from "@/components/FoundingPhilosophy";
+import { getPodcast } from "@/lib/podcast";
 import { Loop, Race, CrystalPanel } from "@/components/Motion";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -28,7 +32,7 @@ const structuredData = {
   ],
 };
 
-export default function Home() {
+export default async function Home() {
   return <div className="showcase">
     <script type="application/ld+json" dangerouslySetInnerHTML={{
       __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
@@ -91,6 +95,8 @@ export default function Home() {
     </section>
     <Workforce />
     <Directory items={platforms.map(({slug, name, category, status, stage}) => ({slug, name, category, status, stage}))} />
+    <FoundingPhilosophy />
+    <section className="podcast-teaser"><Image src={artworkSrc((await getPodcast()).image)} alt="The Part They Sk🎙️p podcast artwork" width={600} height={600} sizes="(max-width:760px) 88vw, 470px"/><div><span className="caption">The Flurzi podcast</span><h2>The Part<br/>They <em>Sk🎙️p.</em></h2><p>Relationships, money, ambition and the conversations that deserve more time.</p><Link className="text-link" href="/podcast">Discover the episodes</Link></div></section>
     <section className="connections">
       <h2>Inside <em>Flurzi.</em></h2>
       <div>

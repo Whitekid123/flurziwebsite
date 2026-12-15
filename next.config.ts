@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  images: {remotePatterns:[{protocol:"https",hostname:"media.rss.com",pathname:"/the-part-they-sk-p/**"}]},
   poweredByHeader: false,
   async headers() {
     return [{source: "/:path*", headers: [

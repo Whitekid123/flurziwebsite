@@ -12,7 +12,7 @@ export default function SiteHeader(){
    {href:"/products",label:"Products"},
    {href:"/about",label:"About Flurzi"},
    {href:"/innovation",label:"Technology"},
-   {href:"/partnerships",label:"Partnerships"},
+   {href:"/podcast",label:"Podcast"},
  ] : SITE_LINKS;
  const [open,setOpen]=useState(false),[scrolled,setScrolled]=useState(false);
  const button=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),backdrop=useRef<HTMLDivElement>(null),closing=useRef(false);

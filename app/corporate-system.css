@@ -1,0 +1,48 @@
+/* Shared corporate type and colour system. Product artwork retains its own palette. */
+@font-face{font-family:Manrope;src:url(/fonts/manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(/fonts/instrument-serif.woff2) format('woff2');font-style:italic;font-display:swap}
+:root{--hq-ink:#081222;--hq-ink-deep:#030817;--hq-paper:#f6f8fc;--hq-paper-deep:#e9eef5;--hq-accent:#194dba;--hq-accent-bright:#255ed0;--hq-mute:#465161;--hq-line:#08122226;--font-sans:Manrope,Arial,sans-serif;--font-serif:'Instrument Serif',Georgia,serif}
+.studio-site,.editorial-header,.editorial-footer{font-family:var(--font-sans)}
+.studio-site h1,.studio-site h2,.studio-site h3{letter-spacing:-.055em}
+.studio-site h1 em,.studio-site h2 em{font-family:var(--font-serif);font-weight:400;letter-spacing:-.025em}
+.corporate-page{color:var(--hq-ink);background:var(--hq-paper)}
+.corporate-hero,.corporate-section,.founding-philosophy{padding:clamp(56px,7vw,120px) max(6vw,calc((100vw - 1560px)/2))}
+.corporate-hero{padding-top:clamp(140px,12vw,210px);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:7vw;background:var(--hq-ink-deep);color:white}
+.corporate-hero h1{font-size:clamp(56px,7vw,124px);font-weight:550;line-height:1.03;margin:24px 0}
+.corporate-hero em{font-size:1.12em}
+.corporate-hero p:not(.corporate-eyebrow){font-size:clamp(18px,1.7vw,25px);line-height:1.5;max-width:28em;color:#dbe6f6}
+.corporate-eyebrow{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:22px}
+.studio-site .corporate-button{display:inline-block;background:white;color:#081222;border-radius:40px;padding:15px 24px;margin-top:26px;font-weight:600}
+.podcast-cover{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px;box-shadow:0 20px 70px #0003}
+.corporate-section h2,.founding-philosophy h2{font-size:clamp(38px,4.7vw,76px);line-height:1.06;font-weight:550;margin-bottom:24px}
+.corporate-section>p,.episode-notes p,.founding-philosophy>p:not(.corporate-eyebrow){font-size:18px;line-height:1.7;max-width:68ch}
+.podcast-platforms{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.podcast-platforms a{display:flex;align-items:center;gap:12px;border:1px solid #08122240;border-radius:30px;padding:13px 19px;font-size:14px;font-weight:600;background:white}
+.podcast-platforms img{width:22px;height:22px}
+.podcast-platforms a:hover{border-color:var(--hq-accent);color:var(--hq-accent)}
+.episode-list{padding-top:20px}
+.episode-card{display:grid;grid-template-columns:minmax(130px,25%) 1fr;gap:5vw;padding:40px 0;border-top:1px solid #08122233;align-items:center}
+.episode-card img{width:100%;height:auto;border-radius:12px}
+.episode-card h2{font-size:clamp(28px,3.6vw,55px)}
+.episode-card p{line-height:1.7;color:var(--hq-mute);white-space:pre-line}
+.corporate-link{display:inline-block;border-bottom:1px solid currentColor;padding-bottom:5px;margin-top:20px;font-weight:600}
+.episode-hero h1{font-size:clamp(42px,5.2vw,87px)}
+.episode-hero .corporate-eyebrow{margin-top:32px}
+.episode-hero audio{display:block;width:100%;margin:30px 0}
+.episode-notes{max-width:1100px}
+.founding-philosophy{background:var(--hq-ink-deep);color:white}
+.founding-philosophy em{color:#c5e7ff}
+.philosophy-letters{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:52px 0}
+.philosophy-letters div{border-top:1px solid #ffffff50;padding-top:20px}
+.philosophy-letters strong{display:block;font-size:clamp(46px,7vw,110px);font-weight:500;line-height:1.2}
+.philosophy-letters span{font-size:14px;color:#c7dbef}
+.showcase .founding-philosophy{padding:clamp(64px,8vw,140px) var(--edge)}
+.showcase .podcast-teaser{padding:clamp(64px,8vw,140px) var(--edge);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw;background:#e9eef5}
+.podcast-teaser img{width:min(100%,470px);border-radius:14px}
+.podcast-teaser p{font-size:18px;line-height:1.6;margin:24px 0}
+@media(max-width:760px){.corporate-hero{grid-template-columns:1fr;gap:40px}.corporate-hero .podcast-cover{width:min(100%,420px)}.episode-card{grid-template-columns:1fr;gap:26px}.episode-card img{max-width:220px}.philosophy-letters{grid-template-columns:repeat(3,1fr);gap:24px}.showcase .podcast-teaser{grid-template-columns:1fr}.corporate-hero h1{font-size:clamp(47px,12vw,76px)}}
+.cinema-page .hq-page-intro h1 em,.cinema-page .hq-product-intro h1 em{font-family:var(--font-serif);letter-spacing:-.025em}
+.cinema-page .hq-page-intro .hq-eyebrow,.cinema-page .hq-product-intro .hq-eyebrow{font-family:var(--font-sans)}
+.studio-site:has(.cinema-page) .editorial-footer.corporate-footer{background:var(--hq-ink-deep);color:var(--hq-paper)}
+.studio-site:has(.cinema-page) .editorial-header:not(.on-dark){background:#f6f8fcf4;color:var(--hq-ink)}
+.studio-site:has(.cinema-page) .brand-wordmark-dot{background:#85baff}

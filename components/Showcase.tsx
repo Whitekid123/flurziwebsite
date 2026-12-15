@@ -91,7 +91,7 @@ export function Opening() {
       </div>
     </div>
     <div className="slide-controls">
-      <a className="scroll-cue-link" href="#company" aria-label="Scroll to the company story">
+      <a className="scroll-cue-link" href="#company" aria-label="Scroll to explore the company story">
         <span aria-hidden="true" />Scroll to explore
       </a>
       <div className="slide-list">

@@ -3,13 +3,14 @@ import {useEffect, useRef, useState} from "react";
 import {usePathname} from "next/navigation";
 import Script from "next/script";
 import Link from "next/link";
+import {siteOrigin} from "@/lib/site-url";
 import {platforms} from "@/lib/site-content";
 
 declare global { interface Window { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; } }
 const key = "flurzi-analytics-consent";
 const id = process.env.NEXT_PUBLIC_GA_ID || "";
 const configured = /^G-[A-Z0-9]+$/.test(id);
-const canonical = "https://www.flurzi.com";
+const canonical = siteOrigin;
 
 export default function AnalyticsConsent() {
   const path = usePathname(), previousPage = useRef("");
