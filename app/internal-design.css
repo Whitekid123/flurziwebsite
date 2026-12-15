@@ -125,3 +125,20 @@
   .studio-site .cinema-page-product .hq-detail-overview h2 {font-size:clamp(31px,8vw,50px)}
   .studio-site div.press>header:has(.hero-scene) {min-height:0}
 }
+
+/* Leadership uses typographic profiles where the archive contains no portrait. */
+.cinema-page-about .hq-company-people-grid {grid-template-columns:repeat(6,minmax(0,1fr))}
+.cinema-page-about .hq-company-person {grid-column:span 2}
+.cinema-page-about .hq-person-leadership {grid-column:span 3;padding:34px;background:var(--hq-ink);color:white;border:0}
+.hq-leadership-monogram {font-size:clamp(40px,5vw,72px);letter-spacing:-.05em;color:var(--hq-sky);line-height:1.1;margin-bottom:32px}
+.cinema-page-about .hq-person-leadership .hq-person-role {color:var(--hq-sky)}
+.cinema-page-about .hq-person-leadership .hq-person-bio {color:#dbe6f6}
+.cinema-page-about .hq-person-leadership .hq-person-details {padding-top:0}
+.cinema-page-about .hq-person-bio {line-height:1.7}
+@media(max-width:900px){.cinema-page-about .hq-company-people-grid {grid-template-columns:repeat(2,minmax(0,1fr))}.cinema-page-about .hq-company-person,.cinema-page-about .hq-person-leadership {grid-column:auto}}
+@media(max-width:600px){.cinema-page-about .hq-company-people-grid {grid-template-columns:minmax(0,1fr)}.cinema-page-about .hq-person-leadership {padding:28px}}
+@media(prefers-reduced-motion:no-preference){
+  .scene-cinema .scene-depth {animation:cinema-screen 2.4s cubic-bezier(.18,.76,.22,1) both}
+  @keyframes cinema-screen {from {transform:rotateY(-37deg) translateX(5%)}}
+}
+.cinema-page-about .hq-leadership-monogram .hq-person-initials {font:inherit;color:inherit}

@@ -26,6 +26,6 @@ Use descriptive internal links and actual product names. Keep product availabili
 
 ## Content still requiring company input
 
-The founder's longer story and the missing portraits and biographies for Kamsiriochi David Emmanuel and Josh require approved material. Existing initials remain intentional placeholders until photographs are supplied. A legal professional or company owner should approve the published policies before final launch. This release checks presentation and links, without claiming legal approval.
+The founder introduction and David/Josh profiles use existing company facts and recorded roles. The three supplied portraits and fuller biographies were recovered from Git history, as documented in PEOPLE-AND-MOTION-REVIEW.md. Additional portraits or a longer personal story are optional editorial enhancements. A legal professional or company owner should approve the published policies before final launch. This release checks presentation and links, without claiming legal approval.
 
 The permanent public domain must be confirmed before migration. The current deployment continues to use flurziwebsite.vercel.app. flurzimobileapp.co.uk is the proposed email sender domain and does not by itself authorise a website domain migration.

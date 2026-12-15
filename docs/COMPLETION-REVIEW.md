@@ -33,7 +33,7 @@ Hero imagery uses responsive image delivery. The podcast cover loads eagerly. Fo
 1. Company accounts, Resend sender-domain verification, Turnstile configuration and deployment settings, followed by a real inbox-delivery test.
 2. Google property verification, sitemap submission and optional read-only search reporting. Analytics additionally needs the approved GA4 property.
 3. Pages CMS connection and access for the intended editors.
-4. Approved missing founder/leadership story, biographies and portraits. The existing initials remain until supplied.
+4. Optional future editorial additions. PEOPLE-AND-MOTION-REVIEW.md records the recovered biographies and three supplied portraits. The founder introduction and David/Josh profiles now use the company facts and roles already on record. Additional portraits or a longer personal story do not block release.
 5. A permanent-domain migration only after the company confirms the destination. The email sender domain does not select the website domain.
 6. Real-user performance observations and director review after launch.
 
