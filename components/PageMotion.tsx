@@ -29,7 +29,7 @@ export default function PageMotion(){
           gsap.fromTo(lines,{yPercent:100,opacity:.1},{yPercent:0,opacity:1,stagger:.12,ease:"none",scrollTrigger:{trigger:chapter,start:"top 83%",end:"center 40%",scrub:true}});
         });
         root.querySelectorAll<HTMLElement>(".bulletins>a,.press-split,.episode-card,.hq-platform-row,.hq-scope-grid article,.hq-opportunity-grid article,.hq-company-person,.hq-company-timeline li,.hq-stage-guide dl>div,.hq-direction-platforms article,.hq-faq-group,.hq-policy-content section,.hq-innovation-direction,.hq-mission-grid article").forEach(item=>{
-          gsap.fromTo(item,{y:46,opacity:.5},{y:0,opacity:1,duration:.95,ease:"power3.out",clearProps:"all",scrollTrigger:{trigger:item,start:"top 92%",once:true}});
+          gsap.fromTo(item,{y:46},{y:0,opacity:1,duration:.95,ease:"power3.out",clearProps:"all",scrollTrigger:{trigger:item,start:"top 92%",once:true}});
         });
         root.querySelectorAll<HTMLElement>("[data-cinema-photo]").forEach(item=>{
           const image=item.querySelector<HTMLElement>("img");

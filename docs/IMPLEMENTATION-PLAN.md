@@ -51,3 +51,7 @@ The next practical priorities are the full component/editorial audit, production
 ## Mobile motion loading
 
 The lightweight logo artwork and animated crystal are shown immediately. On narrow screens the full WebGL emblem starts when tapped, to reduce initial JavaScript and rendering cost. Desktop retains automatic 3D motion. Reduced-motion visitors retain the still artwork.
+
+## Completion review, 15 December 2026
+
+The historical next-action table above is superseded by COMPLETION-REVIEW.md for current status. Newsroom, services, CMS forms, the internal-page design audit, search content mapping and the final functional checks are delivered. Account connections and approved missing corporate content remain external dependencies. The older tap-only mobile WebGL note above has been superseded by the automatic activation described in OPERATIONS.md.

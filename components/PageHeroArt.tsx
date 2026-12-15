@@ -1,3 +1,4 @@
+import Image from "next/image";
 const scenes = {
   about: "london",
   products: "orbit",
@@ -21,7 +22,7 @@ export function HeroScene({src, kind}: {src: string; kind: string}) {
   return (
     <div className={`hero-scene scene-${kind}`} aria-hidden="true">
       <div className="scene-depth">
-        <img src={src} alt="" fetchPriority="high" decoding="async" />
+        <Image src={src} alt="" fill sizes="(max-width: 800px) 100vw, 72vw" loading="eager" fetchPriority="high" quality={80} />
       </div>
       {kind === "flurzi360" && <div className="scene-gem"><span /></div>}
     </div>

@@ -7,6 +7,8 @@ export const metadata:Metadata={
   title:"Quality testing opportunity",
   description:"Apply to be considered for FLURZIHQ software quality testing opportunities, with fees of up to £10 per test.",
   alternates:{canonical:"/testing-opportunity"},
+  openGraph:{title:"Quality testing opportunity",description:"Apply for Flurzi software quality testing opportunities.",url:"/testing-opportunity"},
+  twitter:{card:"summary_large_image",title:"Quality testing opportunity",description:"Apply for Flurzi software quality testing opportunities."},
 };
 
 export default function TestingOpportunityPage(){

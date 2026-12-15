@@ -29,5 +29,5 @@ export const metadata:Metadata={
 };
 export const viewport:Viewport={themeColor:"#0e141a",colorScheme:"light"};
 export default function RootLayout({children}:{children:React.ReactNode}){
- return <html lang="en-GB" className={interTight.variable}><body><SmoothScroll/><div className="studio-site"><a href="#main" className="editorial-skip">Skip to content</a><SiteHeader/><main id="main">{children}</main><SiteFooter/><AnalyticsConsent/><SiteMotion/><PageMotion/></div></body></html>;
+ return <html lang="en-GB" className={interTight.variable}><head><link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href="/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body><SmoothScroll/><div className="studio-site"><a href="#main" className="editorial-skip">Skip to content</a><SiteHeader/><main id="main">{children}</main><SiteFooter/><AnalyticsConsent/><SiteMotion/><PageMotion/></div></body></html>;
 }
