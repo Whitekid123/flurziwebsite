@@ -17,3 +17,13 @@ Set RESEND_API_KEY, CONTACT_FROM (a verified sender), CONTACT_TO (the approved r
 ## Verification
 
 The production build passed. Chromium checks at 390 and 1440 pixels confirmed automatic WebGL activation, philosophy animation, pause and reduced motion. Mobile activation is automatic again, superseding the tap-only behaviour in the initial release. The old homepage Lighthouse result predates this change. Run node scripts/check-contact.mjs for the isolated mail-provider simulation, and node scripts/search-health.mjs for the public sitemap checks. Real provider credentials are unnecessary for either check.
+
+## Director review, 15 December 2026
+
+The podcast name uses “The Part They Skip” in metadata and structured data while preserving the stylised branding. Episode descriptions select complete sentences, skip the voicemail invitation, and use a short editorial fallback when necessary. The corporate telephone is +44 24 7510 7676.
+
+Podcast pages, the catalogue and sitemap read the same validated RSS source with 15-minute cache revalidation. New episode URLs are generated on demand, including their metadata and PodcastEpisode data. Revalidation is request-driven, so publication is eventually reflected rather than guaranteed at an exact minute. The podcast synchronisation workflow requests and verifies the catalogue, sitemap and all feed episode pages every 30 minutes when GitHub Actions is enabled. A newly published episode can briefly cause an alert while stale caches refresh. Review the next run before treating this as a persistent fault. GitHub schedules can be delayed.
+
+Account activation remains separate from code validation. Resend requires a company account and sender-domain DNS verification. Turnstile requires a company Cloudflare account and a widget allowed on the live hostname. Add the five contact settings described above to Vercel and redeploy, then verify an enquiry arrives in the approved inbox. Use company-controlled accounts, with recovery and administration retained by the company.
+
+Google Search Console requires a Google account, property verification and sitemap submission. Setting a verification tag alone does not complete ownership verification or sitemap submission. Read-only reporting additionally needs the service account configuration described above. No search ranking guarantee follows from passing technical checks.
