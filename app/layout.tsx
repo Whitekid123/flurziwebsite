@@ -20,6 +20,7 @@ const interTight=localFont({src:"../public/fonts/inter-tight-latin.woff2",weight
 export const metadata:Metadata={
  title:{default:"Flurzi HQ | UK Software Company",template:"%s | Flurzi HQ"},
  description:"FLURZIHQ is the Flurzi headquarters — the parent company developing and managing digital platforms across workforce technology, commerce, financial commitments, entertainment and intelligent systems.",
+ verification:{google:process.env.GOOGLE_SITE_VERIFICATION},
  metadataBase:new URL(siteOrigin),
  openGraph:{type:"website",siteName:"Flurzi HQ",locale:"en_GB",images:[{url:"/showcase/share.jpg",width:1200,height:630,alt:"Flurzi HQ — Apps for work, stories and play"}]},
  twitter:{card:"summary_large_image",images:["/showcase/share.jpg"]},

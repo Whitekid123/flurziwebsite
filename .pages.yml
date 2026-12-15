@@ -1,0 +1,44 @@
+content:
+  - name: news
+    label: Newsroom
+    type: collection
+    path: content/news
+    format: json
+    filename: "{primary}.json"
+    fields:
+      - {name: title, label: Headline, type: string, required: true}
+      - {name: category, label: Section, type: select, options: {values: [Company news, Product update, Product guide]}, required: true}
+      - {name: date, label: Publication date, type: date, required: true, options: {format: yyyy-MM-dd}}
+      - {name: image, label: Cover artwork, type: select, required: true, options: {values: [/showcase/rush.webp, /flagship/assets/endnovel-art.webp, /showcase/london.webp, /showcase/workflow.webp, /showcase/review.webp, /showcase/technology.webp]}}
+      - {name: summary, label: Summary, type: text, required: true}
+      - {name: paragraphs, label: Article paragraphs, type: text, list: true, required: true}
+      - {name: products, label: Related products, type: select, options: {multiple: true, values: [endnovel, flurzi360, flurzirush, commit, flurzix, cortex, cinema]}}
+  - name: team
+    label: Leadership and team
+    type: file
+    path: content/team.json
+    fields:
+      - name: people
+        label: People
+        type: object
+        list: true
+        fields:
+          - {name: id, label: Permanent identifier, type: string, required: true}
+          - {name: name, label: Name, type: string, required: true}
+          - {name: initials, label: Initials, type: string, required: true}
+          - {name: role, label: Role, type: string, required: true}
+          - {name: bio, label: Biography, type: text}
+          - {name: image, label: Portrait path, type: string}
+  - name: faq
+    label: Frequently asked questions
+    type: file
+    path: lib/faq-content.json
+    fields:
+      - name: items
+        label: Questions
+        type: object
+        list: true
+        fields:
+          - {name: group, label: Group, type: select, required: true, options: {values: [Company, Platforms, Enquiries]}}
+          - {name: question, label: Question, type: string, required: true}
+          - {name: answer, label: Answer, type: text, required: true}

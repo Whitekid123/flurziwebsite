@@ -115,7 +115,6 @@ export function Race() {
 export function Emblem(){
   const ref=useRef<HTMLCanvasElement>(null);
   const [ready,setReady]=useState(false);
-  const [activated,setActivated]=useState(false);
   useEffect(()=>{
     const reduce=matchMedia("(prefers-reduced-motion: reduce)");
     let cleanup:(()=>void)|undefined;
@@ -125,7 +124,7 @@ export function Emblem(){
       cleanup?.();
       cleanup=undefined;
       setReady(false);
-      if(reduce.matches || (!activated && matchMedia("(max-width:760px)").matches)) return;
+      if(reduce.matches) return;
       import("./emblem").then(({mountEmblem})=>{
         if(version!==revision||!ref.current) return;
         cleanup=mountEmblem(ref.current);
@@ -135,8 +134,8 @@ export function Emblem(){
     update();
     reduce.addEventListener("change",update);
     return ()=>{revision++;cleanup?.();reduce.removeEventListener("change",update)};
-  },[activated]);
-  return <button className="emblem" aria-label="Spin the Flurzi logo" data-ready={ready} onClick={()=>setActivated(true)}>
+  },[]);
+  return <button className="emblem" aria-label="Spin the Flurzi logo" data-ready={ready} disabled={!ready}>
     <span className="still-mark" aria-hidden="true"><img src="/showcase/mark.webp" alt="" /><span className="cut-crystal"/></span>
     <canvas ref={ref} />
   </button>;

@@ -17,7 +17,7 @@ for(const slug of ['','products','about','faq','contact','privacy-policy','terms
  console.log('Audited /'+slug);
 }
 fs.writeFileSync('lib/legal-content.json',JSON.stringify(legal,null,2));
-fs.writeFileSync('lib/faq-content.json',JSON.stringify(faq,null,2));
+fs.writeFileSync('docs/source-audit/faq-import.json',JSON.stringify(faq,null,2));
 await page.goto('https://www.flurzicommit.com/landing',{waitUntil:'domcontentloaded',timeout:45000});await page.waitForTimeout(2000);
 fs.writeFileSync('docs/source-audit/commit-current.txt',await page.locator('body').innerText());
 await page.goto('https://juncastudio.com/',{waitUntil:'domcontentloaded',timeout:45000});await page.waitForTimeout(12000);

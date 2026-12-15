@@ -6,7 +6,8 @@ type Story = {slug:string; title:string; category:string; date:string; image:str
 const folder=join(process.cwd(),'content/news');
 export const stories=readdirSync(folder).filter(file=>file.endsWith('.json')).map(file=>{
   const slug=file.slice(0,-5);
-  const story:Story={...JSON.parse(readFileSync(join(folder,file),'utf8')),slug};
+  const entry=JSON.parse(readFileSync(join(folder,file),"utf8"));
+  const story:Story={products:[],...entry,slug};
   const filled=(value:unknown)=>typeof value==='string' && value.trim().length>0;
   if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) ||
      ![story.title,story.category,story.summary,story.image].every(filled) ||

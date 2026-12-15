@@ -46,3 +46,26 @@
 .studio-site:has(.cinema-page) .editorial-footer.corporate-footer{background:var(--hq-ink-deep);color:var(--hq-paper)}
 .studio-site:has(.cinema-page) .editorial-header:not(.on-dark){background:#f6f8fcf4;color:var(--hq-ink)}
 .studio-site:has(.cinema-page) .brand-wordmark-dot{background:#85baff}
+
+.founding-philosophy {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 26%,#123675,transparent 51%),#030817}
+.founding-philosophy .silk {position:absolute;right:-8%;top:-9%;height:89%;width:90%;z-index:-1;opacity:.68;mask-image:linear-gradient(110deg,transparent 25%,#000 82%)}
+.philosophy-letters div {position:relative;perspective:520px}
+.founding-philosophy .silk-toggle {position:absolute;top:6%;right:6%;border:1px solid #fff8;background:#081222aa;border-radius:50%;width:44px;height:44px;display:none}
+@media(prefers-reduced-motion:no-preference){
+ .founding-philosophy .silk-toggle {display:block}
+ .illuminated .silk path {stroke-dasharray:38 5 5 3 47 2;animation:silk-trace 5s linear infinite}
+ .illuminated .silk {animation:silk-rise 7s ease-in-out infinite alternate}
+ .illuminated .philosophy-letters strong {transform-origin:50% 90%;animation:unfold .88s cubic-bezier(.19,.84,.27,1.12) var(--beat) both,gleam 5.5s ease-in-out calc(1s + var(--beat)) infinite}
+ .illuminated .philosophy-letters div:before {content:"";position:absolute;top:-1px;left:0;height:2px;width:100%;background:#b9ff86;transform-origin:left;animation:ink-rule 5.5s var(--beat) infinite}
+ .illuminated .philosophy-letters span {display:block;animation:unfold .8s ease-out var(--beat) both}
+ .founding-philosophy[data-paused=true] *,.founding-philosophy[data-paused=true] *:before {animation-play-state:paused!important}
+ @keyframes silk-trace {to {stroke-dashoffset:-100}}
+ @keyframes silk-rise {from {transform:translate(0,0) rotate(-7deg)}to{transform:translate(-4%,9%) rotate(10deg) scale(1.13)}}
+ @keyframes unfold {from {transform:translateY(42%) rotateX(-86deg);opacity:0}to{transform:none;opacity:1}}
+ @keyframes gleam {0%,34%,100%{color:white}14%{color:#c6ff8a;text-shadow:0 0 35px #9ddfff80}}
+ @keyframes ink-rule {0%,45%,100%{scale:0 1}15%,25%{scale:1 1}}
+}
+@media(max-width:760px){
+ .founding-philosophy .silk {width:125%;right:-28%;opacity:.48}
+ .founding-philosophy .silk-toggle {top:40px}
+}
