@@ -1,5 +1,6 @@
 "use client";
 import {useState} from "react";
+import {productScenes as previews} from "@/lib/product-scenes";
 import Link from "next/link";
 import {platforms} from "@/lib/site-content";
 
@@ -8,7 +9,6 @@ import {platforms} from "@/lib/site-content";
 export default function HqDirectory(){
  const [sector,setSector]=useState("All platforms");
  const visible=platforms.filter(p=>sector==="All platforms"||p.sector===sector);
- const previews:Record<string,string>={endnovel:"/flagship/assets/endnovel-art.webp",flurzi360:"/flagship/assets/flurzi360-brand.webp",commit:"/flagship/assets/commit-brand.webp",flurzirush:"/flagship/assets/flurzirush-art.webp",cinema:"/flagship/assets/cinema-art.webp"};
  return <div className="hq-directory">
   <div className="hq-directory-filters" aria-label="Filter platforms by area" role="group">{["All platforms","Business","Finance","Entertainment","Technology"].map(item=><button key={item} type="button" aria-pressed={sector===item} onClick={()=>setSector(item)}>{item}</button>)}</div>
   <p className="hq-directory-count" role="status">{visible.length} {visible.length===1?"platform":"platforms"}{sector!=="All platforms"?" in "+sector.toLowerCase():" across the FLURZIHQ ecosystem"}</p>

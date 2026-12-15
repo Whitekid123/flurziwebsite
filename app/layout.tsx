@@ -10,6 +10,7 @@ import "./hq-sections.css";
 import "./hq-art-direction.css";
 import "./cinema-subpages.css";
 import "./corporate-system.css";
+import "./internal-design.css";
 import AnalyticsConsent from "@/components/AnalyticsConsent";
 import SmoothScroll from "@/components/SmoothScroll";
 import SiteMotion from "@/components/SiteMotion";

@@ -1,3 +1,4 @@
+import PageHeroArt from "@/components/PageHeroArt";
 import Image from "next/image";
 import Link from 'next/link';
 import {stories,displayDate} from '@/lib/news';
@@ -15,7 +16,7 @@ export default async function Newsroom(){
   const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,url:siteOrigin+'/newsroom',hasPart:stories.map(s=>({'@type':'Article',headline:s.title,url:siteOrigin+'/newsroom/'+s.slug}))};
   return <div className="press">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
-    <header><small>Flurzi Limited</small><h1>News<em>room.</em></h1></header>
+    <header><small>Flurzi Limited</small><h1>News<em>room.</em></h1><PageHeroArt kind="newsroom"/></header>
     <div className="bulletins">{stories.map((s,i)=><Link key={s.slug} href={'/newsroom/'+s.slug}>
       <figure><Image width={960} height={540} sizes="(max-width:800px) 88vw, 44vw" loading={i?"lazy":"eager"} fetchPriority={i?"auto":"high"} src={s.image} alt="" /></figure>
       <div><small>{s.category} · <time dateTime={s.date}>{displayDate(s.date)}</time></small>

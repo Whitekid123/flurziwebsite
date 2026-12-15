@@ -1,3 +1,4 @@
+import PageHeroArt from "@/components/PageHeroArt";
 import Link from 'next/link';
 import '../newsroom/press.css';
 const title='Business services and partnerships';
@@ -6,7 +7,7 @@ export const metadata={title,description,alternates:{canonical:'/services'},open
 export default function Services(){
  return <div className="press">
   <header><small>Flurzi for organisations</small><h1>Business <em className="service-title">services.</em></h1>
-  <p>Find workforce software for your organisation or discuss a partnership with a Flurzi product team.</p></header>
+  <p>Find workforce software for your organisation or discuss a partnership with a Flurzi product team.</p><PageHeroArt kind="services"/></header>
   <section className="press-split">
    <img fetchPriority="high" src="/showcase/review.webp" alt="" />
    <div><small>Flurzi360</small><h2>HR and sponsorship records</h2>
