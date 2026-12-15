@@ -13,7 +13,11 @@ export default function SiteHeader(){
    {href:"/about",label:"About Flurzi"},
    {href:"/innovation",label:"Technology"},
    {href:"/podcast",label:"Podcast"},
- ] : SITE_LINKS;
+ ] : [
+   {href:"/products",label:"Products"}, {href:"/about",label:"Company"},
+   {href:"/services",label:"Services"}, {href:"/newsroom",label:"Newsroom"},
+   {href:"/podcast",label:"Podcast"}, {href:"/contact",label:"Contact"},
+ ];
  const [open,setOpen]=useState(false),[scrolled,setScrolled]=useState(false);
  const button=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),backdrop=useRef<HTMLDivElement>(null),closing=useRef(false);
  const close=useCallback((immediate=false)=>{
@@ -50,8 +54,8 @@ export default function SiteHeader(){
   {home && <Link className="hq-contact" href="/contact">Contact us <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></Link>}
   <button type="button" className="editorial-menu-button" ref={button} aria-expanded={open} aria-controls="site-menu" onClick={()=>open?close():setOpen(true)}><span>{open?"Close":"Menu"}</span><span className={open?"menu-bars expanded":"menu-bars"} aria-hidden="true"><i/><i/></span></button>
   {open&&<><div ref={backdrop} className="menu-backdrop" aria-hidden="true" onClick={()=>close()}/><div className="editorial-menu" id="site-menu" ref={panel} data-lenis-prevent>
-   <nav aria-label="Expanded navigation">{[{href:"/",label:"Home"},...(home ? [...links, {href:"/contact", label:"Contact us"}] : SITE_LINKS)].map(l=><Link key={l.href} href={l.href} onClick={()=>close(true)} aria-current={path===l.href?"page":undefined}><span className="menu-link-label">{l.label}</span><span className="menu-link-arrow" aria-hidden="true">↗</span></Link>)}</nav>
-   <div className="menu-secondary"><div><p>Our ecosystem</p>{platforms.map(p=><Link href={"/products/"+p.slug} key={p.slug} onClick={()=>close(true)}>{p.name}</Link>)}</div><div><p>Contact</p><Link href="/contact" onClick={()=>close(true)}>Enquiry options ↗</Link><Link href="/faq" onClick={()=>close(true)}>FAQs ↗</Link></div></div>
+   <nav aria-label="Expanded navigation">{[{href:"/",label:"Home"},...(home ? [...links, {href:"/contact", label:"Contact us"}] : [...links, ...SITE_LINKS.filter(l=>["/innovation","/partnerships"].includes(l.href))])].map(l=><Link key={l.href} href={l.href} onClick={()=>close(true)} aria-current={path===l.href?"page":undefined}><span className="menu-link-label">{l.label}</span><span className="menu-link-arrow" aria-hidden="true">↗</span></Link>)}</nav>
+   <div className="menu-secondary"><div><p>Our ecosystem</p>{platforms.map(p=><Link href={"/products/"+p.slug} key={p.slug} onClick={()=>close(true)}>{p.name}</Link>)}</div><div>{!home && <Link href="/about#people" onClick={()=>close(true)}>Leadership and team ↗</Link>}<p>Contact</p><Link href="/contact" onClick={()=>close(true)}>Enquiry options ↗</Link><Link href="/faq" onClick={()=>close(true)}>FAQs ↗</Link></div></div>
   </div></>}
  </header>;
 }

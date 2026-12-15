@@ -3,7 +3,7 @@ import {companyPeople} from "@/lib/company-people";
 export default function CompanyPeople() {
   return <section className="hq-section hq-company-people" id="people" aria-labelledby="company-people-heading">
     <div className="hq-kicker"><span>04 / OUR PEOPLE</span><span>FLURZIHQ</span></div>
-    <div className="hq-section-heading"><h2 id="company-people-heading">The people<br/>behind FLURZIHQ.</h2></div>
+    <div className="hq-section-heading"><h2 id="company-people-heading">Leadership and team.</h2></div>
     <div className="hq-company-people-grid">
       {companyPeople.map(person => <article className="hq-company-person" key={person.id} aria-labelledby={"person-" + person.id}>
         <div className={"hq-person-portrait" + (person.image ? "" : " hq-person-portrait-placeholder")}>

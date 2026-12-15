@@ -2,7 +2,7 @@
 import {useCallback, useEffect, useRef, useState} from "react";
 import Link from "next/link";
 import Script from "next/script";
-import {platforms} from "@/lib/site-content";
+import {COMPANY,platforms} from "@/lib/site-content";
 import {enquiryTopics} from "@/lib/contact-topics";
 declare global { interface Window { turnstile?: {
   render: (el: HTMLElement, options: Record<string, unknown>) => string;
@@ -25,7 +25,14 @@ export default function ContactDraft({enabled, siteKey, initialTopic}: {enabled:
       "error-callback": () => {setToken(""); setState("error"); setMessage("The security check could not load. Please check your connection and try again.");},
     });
   }, [siteKey]);
-  if (!enabled) return <div className="hq-contact-draft hq-contact-unavailable"><span className="hq-eyebrow">ENQUIRY OPTIONS</span><h2>Online enquiries<br/>are not open yet.</h2><p>Email delivery is being set up. This page cannot currently send an enquiry.</p><p>You can write to our registered postal address, or visit the relevant platform for existing account support.</p><a className="hq-link" href="#registered-office">Registered postal address <span aria-hidden="true">&#8595;</span></a><Link className="hq-link" href="/products">Find your platform <span aria-hidden="true">&#8599;</span></Link></div>;
+  if (!enabled) return <div className="hq-contact-draft hq-contact-unavailable">
+    <span className="hq-eyebrow">CONTACT BY EMAIL</span>
+    <h2>{initialTopic}</h2>
+    <p>Open your email app to write to Flurzi Limited. We’ll fill in the subject for you.</p>
+    <a className="hq-link" href={"mailto:"+COMPANY.email+"?subject="+encodeURIComponent(initialTopic)}>Write an email ↗</a>
+    <p>You can also copy our address <strong style={{overflowWrap:"anywhere"}}>{COMPANY.email}</strong></p>
+    <Link className="hq-link" href="/products">Find product support ↗</Link>
+  </div>;
   return <form className="hq-contact-draft" aria-busy={state === "sending"} onChange={() => {requestId.current = ""; if (state !== "sending") {setState("idle"); setMessage("");}}} onSubmit={async event => {
     event.preventDefault();
     if (submitting.current || !token) return;
