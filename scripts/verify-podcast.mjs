@@ -10,7 +10,7 @@ assert.throws(()=>parseFeed('<!DOCTYPE rss><rss/>'));
 assert.equal(parseFeed(xml.replace('<channel>','<channel>')).episodes[0].slug,snapshot.episodes[0].slug);
 assert.throws(()=>parseFeed(xml.replace(/<enclosure url="https:/g,'<enclosure url="javascript:')));
 const base=process.argv[2]||'http://localhost:3020';
-const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--ignore-certificate-errors']});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 const errors=[];
 for(const width of [390,1440]){
  console.log('Testing',width);
