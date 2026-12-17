@@ -3,7 +3,8 @@ import { platforms } from "@/lib/site-content";
 import { productIds } from "@/lib/hq-analytics";
 import AnalyticsDashboard, { type DashboardProduct } from "./AnalyticsDashboard";
 import { redirect } from "next/navigation";
-import { authenticate, clearSession, hasSession } from "@/lib/hq-session";
+import { authenticate, clearSession, hasSession, demoEnabled, verifyDemo } from "@/lib/hq-session";
+import DemoLogin from "./DemoLogin";
 import "./dashboard.css";
 
 export const metadata: Metadata = {
@@ -44,6 +45,16 @@ const products: DashboardProduct[] = productIds.map((id) => {
   };
 });
 
+async function openDemo(form: FormData) {
+  "use server";
+  const password = form.get("password");
+  if (typeof password !== "string" || !await verifyDemo(password)) return null;
+  return products.map(product => ({
+    ...product,
+    links: product.links.filter(link => link.label === "Website" || link.label.startsWith("Download")),
+  }));
+}
+
 async function login(form: FormData) {
   "use server";
   const password = form.get("password");
@@ -63,6 +74,7 @@ export default async function DashboardPage({ searchParams }: {
   const signedIn = await hasSession();
   const retry = (await searchParams).retry;
   const brand = <a className="hq-brand" href="/"><img src="/showcase/icon.webp" alt="" width="34" height="34" />Flurzi<sup>HQ</sup></a>;
+  if (!signedIn && demoEnabled()) return <DemoLogin brand={brand} openDemo={openDemo} />;
   if (!signedIn) return (
     <div className="insights access">
       <form action={login}>

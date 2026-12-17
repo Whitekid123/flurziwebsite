@@ -12,7 +12,7 @@ printf '%s' "$hq_password" | node scripts/hq-access.mjs
 unset hq_password
 ```
 
-Missing secrets lock the dashboard. Passwords are checked with scrypt. The signed HTTPS-only cookie expires after 30 minutes. Signing out clears that browser's cookie. Rotate the session key to invalidate every session. The built-in limit of five attempts per minute is shared per running process. Before connecting production data, configure distributed rate limiting on POST /dashboard and use individual staff identities with MFA and revocable sessions for multi-user access.
+While both secrets are absent, the temporary demo password opens synthetic reports in memory only. Reloading ends the demo. This grants no staff cookie or API access. Setting either variable disables the demo login. Set both before connecting live providers and remove the temporary demo verifier during that handoff. Passwords are checked with scrypt. The signed HTTPS-only cookie expires after 30 minutes. Signing out clears that browser's cookie. Rotate the session key to invalidate every session. The built-in limit of five attempts per minute is shared per running process. Before connecting production data, configure distributed rate limiting on POST /dashboard and use individual staff identities with MFA and revocable sessions for multi-user access.
 
 ## Reading the reports
 

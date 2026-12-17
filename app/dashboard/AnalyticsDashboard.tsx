@@ -140,7 +140,8 @@ function Report({ product, item }: { product: DashboardProduct; item?: ProductAn
   </>;
 }
 
-function ProductOverview({ products, period, platform, selected, select, sample, toggle }: {
+function ProductOverview({ products, period, platform, selected, select, sample, toggle, demoOnly }: {
+  demoOnly: boolean;
   sample: boolean;
   toggle: () => void;
   selected: ProductId | "all";
@@ -155,6 +156,7 @@ function ProductOverview({ products, period, platform, selected, select, sample,
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (demoOnly) return;
     const controller = new AbortController();
     let nextRefresh: number;
 
@@ -195,9 +197,9 @@ function ProductOverview({ products, period, platform, selected, select, sample,
       controller.abort();
       window.clearTimeout(nextRefresh);
     };
-  }, [attempt, period, platform]);
+  }, [attempt, period, platform, demoOnly]);
 
-  const demo = sample && connection === "unconnected";
+  const demo = demoOnly || (sample && connection === "unconnected");
   const results = demo ? sampleReports(period, platform) : data?.products;
   const rows = products.map(product => {
     const source = results?.find(item => item.id === product.id);
@@ -209,8 +211,8 @@ function ProductOverview({ products, period, platform, selected, select, sample,
     <div className="notice">
       <p role="status">{demo ? "Sample data · Illustrative figures only" : messages[connection]} {connection === "error" && data && "Showing the last successful update."}</p>
       {connection === "unconnected" && <button onClick={toggle}>{demo ? "Exit sample" : "Explore sample data"}</button>}
-      <button disabled={connection === "loading" || connection === "refreshing"}
-        onClick={() => setAttempt(n => n + 1)}>↻ Refresh</button>
+      {!demoOnly && <button disabled={connection === "loading" || connection === "refreshing"}
+        onClick={() => setAttempt(n => n + 1)}>↻ Refresh</button>}
     </div>
     <nav className="tabs" aria-label="Product reports">
       <button aria-pressed={!current} onClick={() => select("all")}>Overview</button>
@@ -249,7 +251,7 @@ function ProductOverview({ products, period, platform, selected, select, sample,
   </>;
 }
 
-export default function AnalyticsDashboard({ products }: { products: DashboardProduct[] }) {
+export default function AnalyticsDashboard({ products, demoOnly = false }: { products: DashboardProduct[]; demoOnly?: boolean }) {
   const [sample, setSample] = useState(false);
   const [selected, select] = useState<ProductId | "all">("all");
   const [period, setPeriod] = useState<AnalyticsPeriod>("week");
@@ -278,7 +280,7 @@ export default function AnalyticsDashboard({ products }: { products: DashboardPr
           </select>
         </div>
       </div>
-      <ProductOverview sample={sample} toggle={() => setSample(value => !value)} selected={selected} select={select} key={`${period}-${platform}`} products={products} period={period} platform={platform} />
+      <ProductOverview demoOnly={demoOnly} sample={sample} toggle={() => setSample(value => !value)} selected={selected} select={select} key={`${period}-${platform}`} products={products} period={period} platform={platform} />
     </section>
   );
 }
