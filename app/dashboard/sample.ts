@@ -27,7 +27,35 @@ export function sampleReports(period: AnalyticsPeriod, platform: AnalyticsPlatfo
     const count = days === 1 ? 24 : days;
     const organic = Math.round(visitors * 0.37);
     const social = [0.21, 0.11, 0.08][index];
+    const terms = [
+      ["multiplayer racing", "browser puzzle games", "play games online"],
+      ["read novels online", "audio fiction", "serial romance"],
+      ["employee records", "workforce compliance", "HR reporting"],
+    ][index];
+    const subscribers = Math.round([430, 1260, 214][index] * factor);
+    const price = [499, 799, 4900][index];
+    const added = Math.round(registrations * 0.15);
     reports.push({
+      insights: {
+        startedSignup: Math.round(registrations * 1.8),
+        activated: Math.round(registrations * [0.71, 0.63, 0.84][index]),
+        finance: {
+          revenuePence: Math.round(subscribers * price * days / 30),
+          mrrPence: subscribers * price, subscribers, added, cancelled: Math.round(added / 4),
+        },
+        keywords: mobile ? undefined : terms.map((term, i) => ({
+          term, position: [4, 12, 8][i] + index, previous: [6, 9, 8][i] + index,
+          competitor: ["Competitor A", "Competitor B", "Competitor C"][i], rank: [7, 5, 6][i],
+        })),
+        cohorts: Array.from({ length: 4 }, (_, i) => {
+          const users = Math.round(registrations * (0.8 + i / 10));
+          return {
+            label: (4 - i) + (i === 3 ? " period ago" : " periods ago"), users,
+            retained: [0.67, 0.54, 0.42, 0.35].map((rate, j) =>
+              j + i >= 4 ? null : Math.round(users * (rate + index * 0.04 + i * 0.015))),
+          };
+        }),
+      },
       trends: {
         sessions: buckets(visitors * 2, count, index * 2),
         newRegistrations: buckets(registrations, count, index + 1),

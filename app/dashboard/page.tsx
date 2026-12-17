@@ -8,7 +8,7 @@ import DemoLogin from "./DemoLogin";
 import "./dashboard.css";
 
 export const metadata: Metadata = {
-  title: "Product analytics",
+  title: "HQ Command Center",
   robots: { index: false, follow: false },
 };
 

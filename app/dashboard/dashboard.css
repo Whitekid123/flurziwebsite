@@ -134,3 +134,43 @@
   .insights .key span b {display:block}
   .insights .chartTitle select {width:100%}
 }
+.insights .commandBar {display:flex;align-items:start;justify-content:space-between;gap:12px;margin:18px 0;flex-wrap:wrap}
+.insights .commandBar details {border:0;flex:1 1 155px}
+.insights .commandBar summary {font-weight:650;padding:10px 0}
+.insights .commandBar details[open] {min-width:min(100%,420px)}
+.insights .commandBar details button {margin:0 8px 8px 0}
+.insights .commandBar>button,.insights .explorer button[aria-pressed=true] {background:#124939;color:white}
+.insights .commandBar>button:disabled {opacity:.6}
+.insights .explorer {margin:16px 0}
+.insights .explorer nav {display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 22px}
+.insights .markets {display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:center}
+.insights .markets svg {background:#f4f8f6;border-radius:12px;width:100%}
+.insights .markets button {display:flex;justify-content:space-between;width:100%;gap:8px;margin-top:5px;text-align:left}
+.insights .markets button[aria-pressed=true] {background:#8e4713}
+.insights .finance {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:10px}
+.insights .finance div {background:#edf5ef;padding:20px;border-radius:12px}
+.insights .finance dd {font-size:26px;font-weight:650;margin:6px 0 0}
+.insights .funnel>div {display:grid;grid-template-columns:1fr auto minmax(90px,14%);gap:10px;align-items:center;margin:18px 0}
+.insights .funnel progress {height:14px;grid-column:1/-1}
+.insights .funnel span {text-align:right;color:#954526}
+.insights .explorer td {border:2px solid white}
+.insights .explorer label input {accent-color:#124939}
+@media(max-width:760px){
+  .insights .markets {grid-template-columns:1fr}
+  .insights .explorer nav button {flex:auto;padding-inline:9px}
+  .insights .explorer th:first-child {white-space:normal;min-width:105px}
+  .insights .funnel>div {font-size:13px;grid-template-columns:1fr auto auto}
+  .insights .commandBar details {flex-basis:110px}
+}
+.insights .executive {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 10px}
+.insights .executive div {background:#fff;padding:16px 20px;border:1px solid var(--rule);border-radius:14px}
+.insights .executive dt {color:#506860;font-size:14px}
+.insights .executive dd {font-size:clamp(22px,2.5vw,34px);font-weight:620;letter-spacing:-.035em;overflow-wrap:anywhere}
+.insights .notice {margin:14px 0 6px}
+.insights .context {margin:14px 0}
+.insights .commandBar {margin:10px 0}
+@media(max-width:900px){
+  .insights .executive {grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .insights .executive div {padding:12px}
+  .insights .executive dt {font-size:13px}
+}

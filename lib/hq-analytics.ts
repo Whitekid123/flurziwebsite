@@ -1,3 +1,4 @@
+import { validInsights, type Insights } from "./command";
 export const productIds = ["flurzirush", "endnovel", "flurzi360"] as const;
 export const productStatuses = ["current", "delayed", "unavailable"] as const;
 export const analyticsPeriods = ["day", "week", "month"] as const;
@@ -38,6 +39,7 @@ export type ProductAnalytics = {
   status: (typeof productStatuses)[number];
   asOf: string | null;
   metrics: Partial<Record<Metric, number | null>>;
+  insights?: Insights;
   trends?: Partial<Record<TrendKey, number[]>>;
   previous?: ProductAnalytics["metrics"];
   trafficSources: Breakdown[] | null;
@@ -70,6 +72,7 @@ function isProduct(value: unknown): value is ProductAnalytics {
   }
 
   if (value.status !== "unavailable" && value.asOf === null) return false;
+  if (value.insights !== undefined && !validInsights(value.insights)) return false;
   const trends = value.trends;
   if (trends !== undefined) {
     if (!isRecord(trends)) return false;

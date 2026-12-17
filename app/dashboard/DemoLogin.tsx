@@ -31,8 +31,8 @@ export default function DemoLogin({ brand, openDemo }: {
     <div className="insights access">
       <form action={submit}>
         {brand}
-        <h1>Demo sign-in</h1>
-        <label htmlFor="password">Password</label>
+        <h1>HQ Command Center</h1>
+        <label htmlFor="password">Demo password</label>
         <input id="password" type="password" name="password" required maxLength={256} autoComplete="current-password" />
         {products === null && <p role="alert">Check your password or try again in a minute.</p>}
         <button disabled={pending}>{pending ? "Signing in…" : "Sign in →"}</button>

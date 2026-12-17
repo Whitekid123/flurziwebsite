@@ -54,3 +54,14 @@ Example response with partial EndNovel coverage
 ```
 
 The dashboard requests data when filters change and every five minutes while open. The refresh button retries immediately. A temporary request failure leaves the last successful figures visible with a message. A missing endpoint displays the unconnected state. Product integrations and their reporting schedules are managed upstream.
+
+## HQ Command Center
+
+Each product may return an optional `insights` object matching [the TypeScript schema](../lib/command.ts). Omit unsupported fields. Use the selected platform, period and cutoff for every breakdown.
+
+- `startedSignup` and `activated` count distinct visitors who began sign-up and registered visitors who completed their first meaningful action, respectively. Use nested populations with the same attribution window as visitors and registrations.
+- `finance` contains integer GBP pence for period revenue and monthly recurring revenue at cutoff. Count active subscriptions at cutoff, plus additions and cancellations in the period. Attribute a subscription to one product and one billing platform. The overview sums reporting products and labels partial coverage. Accounts count registrations across products, so one person may contribute several accounts.
+- `keywords` uses positive integer positions. Compare the same query, market and device for the current rank, previous rank and competing domain. Omit unavailable terms.
+- `cohorts` groups new accounts by registration interval. Supply a display label, original group size and four subsequent active counts. Use null for immature periods. Intervals match the selected 1, 7 or 30 days.
+- Map labels match the keys in app/dashboard/world.json, derived from public-domain Natural Earth 1:110m Admin 0 countries. Unmapped locations remain selectable in the list.
+- In-app alerts recalculate on refresh for delayed sources and declines of at least 5% in registrations, active users or organic visits. The CSV covers the active product tab, platform and reporting period. Rates are fractions, monetary fields are pence and the filename identifies sample exports.

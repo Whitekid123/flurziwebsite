@@ -1,5 +1,6 @@
 "use client";
 
+import { CommandBar, Explorer } from "./Command";
 import Performance from "./Performance";
 import { sampleReports } from "./sample";
 import { useEffect, useState } from "react";
@@ -208,6 +209,8 @@ function ProductOverview({ products, period, platform, selected, select, sample,
     return { product, item };
   });
   const current = rows.find(row => row.product.id === selected);
+  const visible = current ? [current] : rows;
+  const scope = [demo ? "Sample" : "Staff", selected, period, platform, new Date().toISOString().slice(0,10)].join(" ");
   return <>
     <div className="notice">
       <p role="status">{demo ? "Sample data · Illustrative figures only" : messages[connection]} {connection === "error" && data && "Showing the last successful update."}</p>
@@ -220,11 +223,12 @@ function ProductOverview({ products, period, platform, selected, select, sample,
       {rows.map(({product}) => <button key={product.id} aria-pressed={selected === product.id}
         onClick={() => select(product.id)}>{product.name}</button>)}
     </nav>
+    <CommandBar rows={visible} scope={scope} select={select} />
     <div className="context">
       <h2>{current?.product.name ?? "Product comparison"}</h2>
       <p>Changes vs previous {period === "day" ? "24 hours" : period === "week" ? "7 days" : "30 days"} · pp = percentage points · — unavailable</p>
     </div>
-    <Performance rows={current ? [current] : rows} period={period} select={select} />
+    <Performance rows={visible} period={period} select={select} />
     {!current && <section className="panel scoreboard">
       <h3>Acquisition & loyalty</h3>
       <div className="tableWrap" tabIndex={0} role="region" aria-label="Product performance">
@@ -248,6 +252,7 @@ function ProductOverview({ products, period, platform, selected, select, sample,
         </table>
       </div>
     </section>}
+    <Explorer rows={visible} />
     {!demo && <div className="sources">
       {(current ? [current] : rows).map(({product, item}) =>
         <button key={product.id} disabled={!!current} onClick={() => select(product.id)}>
@@ -269,7 +274,7 @@ export default function AnalyticsDashboard({ products, demoOnly = false }: { pro
   return (
     <section className="workspace" aria-labelledby="overview-heading">
       <div className="toolbar">
-        <div><p>Last {period === "day" ? "24 hours" : period === "week" ? "7 days" : "30 days"} · UTC</p><h1 id="overview-heading">Product analytics</h1></div>
+        <div><p>Last {period === "day" ? "24 hours" : period === "week" ? "7 days" : "30 days"} · UTC</p><h1 id="overview-heading">HQ Command Center</h1></div>
         <div className="filters">
           <fieldset>
             <legend className="sr-only">Reporting period</legend>
