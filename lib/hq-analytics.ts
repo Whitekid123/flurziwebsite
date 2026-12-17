@@ -30,11 +30,15 @@ export const detailMetrics = [
 export type Metric = (typeof headlineMetrics)[number][0] | (typeof detailMetrics)[number][0];
 type Breakdown = { label: string; share: number };
 
+export const trendKeys = ["sessions", "newRegistrations", "organicVisits"] as const;
+export type TrendKey = typeof trendKeys[number];
+
 export type ProductAnalytics = {
   id: ProductId;
   status: (typeof productStatuses)[number];
   asOf: string | null;
   metrics: Partial<Record<Metric, number | null>>;
+  trends?: Partial<Record<TrendKey, number[]>>;
   previous?: ProductAnalytics["metrics"];
   trafficSources: Breakdown[] | null;
   countries: Breakdown[] | null;
@@ -66,6 +70,15 @@ function isProduct(value: unknown): value is ProductAnalytics {
   }
 
   if (value.status !== "unavailable" && value.asOf === null) return false;
+  const trends = value.trends;
+  if (trends !== undefined) {
+    if (!isRecord(trends)) return false;
+    for (const key of trendKeys) {
+      const series = trends[key];
+      if (series !== undefined && (!Array.isArray(series) || ![7, 24, 30].includes(series.length) ||
+          !series.every(n => Number.isSafeInteger(n) && n >= 0))) return false;
+    }
+  }
   return validMetrics(value.metrics) && (value.previous === undefined ||
     (isRecord(value.previous) && validMetrics(value.previous)));
 }

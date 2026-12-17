@@ -1,5 +1,6 @@
 "use client";
 
+import Performance from "./Performance";
 import { sampleReports } from "./sample";
 import { useEffect, useState } from "react";
 import {
@@ -89,7 +90,7 @@ function Change({ item, metric }: { item?: ProductAnalytics; metric: Metric }) {
   const text = metricInfo(metric).format === "count"
     ? before === 0 ? "No baseline" : growth.format(diff / before)
     : (diff > 0 ? "+" : "") + (diff * 100).toFixed(1) + " pp";
-  return <small title={"Previous: " + valueText(metric, before)}>{text}</small>;
+  return <small data-loss={diff < 0} title={"Previous: " + valueText(metric, before)}>{text}</small>;
 }
 
 function Distribution({ title, rows }: { title: string; rows?: ProductAnalytics["countries"] }) {
@@ -223,30 +224,38 @@ function ProductOverview({ products, period, platform, selected, select, sample,
       <h2>{current?.product.name ?? "Product comparison"}</h2>
       <p>Changes vs previous {period === "day" ? "24 hours" : period === "week" ? "7 days" : "30 days"} · pp = percentage points · — unavailable</p>
     </div>
-    {!current && <div className="comparison">
-      {headlineMetrics.map(([key, label]) => {
-        const maximum = Math.max(1, ...rows.map(row => row.item?.metrics[key] ?? 0));
-        return <section key={key} className="panel">
-          <h3>{label}</h3>
-          <p>{definitions[key]}</p>
-          {rows.map(({product, item}) => {
-            const value = item?.metrics[key];
-            return <div className="distribution" key={product.id} data-product={product.id}>
-              <b>{product.name}</b><strong>{valueText(key, value)}</strong><Change item={item} metric={key} />
-              {value == null ? <div className="blank" /> : <progress aria-hidden="true" value={value} max={maximum} />}
-            </div>;
-          })}
-        </section>;
-      })}
-    </div>}
-    <div className="sources">
+    <Performance rows={current ? [current] : rows} period={period} select={select} />
+    {!current && <section className="panel scoreboard">
+      <h3>Acquisition & loyalty</h3>
+      <div className="tableWrap" tabIndex={0} role="region" aria-label="Product performance">
+        <table>
+          <thead><tr><th>Product</th>
+            {headlineMetrics.map(([key,label]) => <th key={key}>{label}</th>)}
+            <th>Conversion</th><th>Retention</th><th>Top source</th>
+          </tr></thead>
+          <tbody>{rows.map(({product,item}) => {
+            const top = item?.trafficSources?.toSorted((a, b) => b.share - a.share)[0];
+            return <tr key={product.id}>
+              <th scope="row"><button data-product={product.id} onClick={() => select(product.id)}>{product.name} →</button></th>
+              {headlineMetrics.map(([key]) => <td key={key}>{valueText(key,item?.metrics[key])}
+                <Change item={item} metric={key} /></td>)}
+              <td>{valueText("conversionRate",item?.metrics.conversionRate)}</td>
+              <td>{valueText("retentionRate",item?.metrics.retentionRate)}
+                <Change item={item} metric="retentionRate" /></td>
+              <td>{top ? top.label + " · " + percentages.format(top.share) : "—"}</td>
+            </tr>;
+          })}</tbody>
+        </table>
+      </div>
+    </section>}
+    {!demo && <div className="sources">
       {(current ? [current] : rows).map(({product, item}) =>
         <button key={product.id} disabled={!!current} onClick={() => select(product.id)}>
-          <b>{product.name} {current ? "" : "→"}</b>
-          <span>{!item ? "Data unavailable" : demo ? "Sample data" : connection === "error" ? "Last saved" :
+          <b>{product.name}</b>
+          <span>{!item ? "Data unavailable" : connection === "error" ? "Last saved" :
             item.status === "delayed" ? "Delayed" : "Data through"} {item?.asOf && updatedAt.format(new Date(item.asOf)) + " UTC"}</span>
         </button>)}
-    </div>
+    </div>}
     {current && <Report {...current} />}
   </>;
 }

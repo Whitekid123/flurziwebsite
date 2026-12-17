@@ -16,7 +16,7 @@ While both secrets are absent, the temporary demo password opens synthetic repor
 
 ## Reading the reports
 
-The comparison bars scale to the largest product value per metric. Visitors can overlap across products. Choose a product and expand any metric to see its definition. The optional previous object uses the same keys as metrics for the preceding equal-length window. Changes for counts are relative percentages, while changes for rates use percentage points. Session attribution drives countries and traffic shares. Use comparable store coverage for net installs and the same search property for impressions and clicks. The sample switch is available only with an unconnected endpoint. All sample values are synthetic.
+The optional trends object accepts sessions, newRegistrations and organicVisits arrays of nonnegative integer counts, oldest first. Send 24 hourly intervals for day, 7 daily intervals for week and 30 daily intervals for month. Each series should sum to the corresponding period total. Omit incomplete series. The chart compares relative intervals ending at each product cutoff. Registration changes are ranked by absolute count difference. Visitors can overlap across products. Choose a product and expand any metric to see its definition. The optional previous object uses the same keys as metrics for the preceding equal-length window. Changes for counts are relative percentages, while changes for rates use percentage points. Session attribution drives countries and traffic shares. Use comparable store coverage for net installs and the same search property for impressions and clicks. The sample switch is available only with an unconnected endpoint. All sample values are synthetic.
 
 ## Data endpoint
 

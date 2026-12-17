@@ -1,5 +1,18 @@
 import { productIds, type AnalyticsPeriod, type AnalyticsPlatform, type ProductAnalytics } from "@/lib/hq-analytics";
 
+// Round cumulative counts so buckets sum exactly to the period total.
+function buckets(total: number, count: number, phase: number) {
+  const weights = Array.from({ length: count }, (_, i) =>
+    1 + 0.2 * Math.sin(i * 1.6 + phase) + 0.13 * Math.cos(i * 2.8 + phase) + i / count * 0.45);
+  const sum = weights.reduce((a, b) => a + b);
+  let cumulative = 0;
+  return weights.map(weight => {
+    const previous = Math.round(total * cumulative / sum);
+    cumulative += weight;
+    return Math.round(total * cumulative / sum) - previous;
+  });
+}
+
 export function sampleReports(period: AnalyticsPeriod, platform: AnalyticsPlatform): ProductAnalytics[] {
   const days = { day: 1, week: 7, month: 30 }[period];
   const mobile = platform === "android" || platform === "ios";
@@ -11,7 +24,15 @@ export function sampleReports(period: AnalyticsPeriod, platform: AnalyticsPlatfo
     const visitors = Math.round([1620, 1080, 690][index] * days * factor);
     const active = Math.round(visitors * [0.48, 0.72, 0.84][index]);
     const registrations = Math.round(visitors * [0.07, 0.12, 0.04][index]);
+    const count = days === 1 ? 24 : days;
+    const organic = Math.round(visitors * 0.37);
+    const social = [0.21, 0.11, 0.08][index];
     reports.push({
+      trends: {
+        sessions: buckets(visitors * 2, count, index * 2),
+        newRegistrations: buckets(registrations, count, index + 1),
+        ...(mobile ? {} : { organicVisits: buckets(organic, count, index + 3) }),
+      },
       id, status: "current", asOf: null,
       metrics: {
         uniqueVisitors: visitors, activeUsers: active, newRegistrations: registrations,
@@ -26,11 +47,11 @@ export function sampleReports(period: AnalyticsPeriod, platform: AnalyticsPlatfo
         organicGrowthRate: mobile ? null : 0.14 - index / 10,
       },
       previous: {
-        uniqueVisitors: Math.round(visitors * 0.92), activeUsers: Math.round(active * 1.05),
-        newRegistrations: Math.round(registrations * 0.8), retentionRate: 0.42 + index / 10,
+        uniqueVisitors: Math.round(visitors * [0.92, 0.83, 1.04][index]), activeUsers: Math.round(active * [1.05, 0.94, 0.86][index]),
+        newRegistrations: Math.round(registrations * [0.93, 0.8, 1.12][index]), retentionRate: 0.42 + index / 10,
       },
-      trafficSources: mobile ? null : [{label:"Organic search",share:0.37},{label:"Direct",share:0.34},
-        {label:"Social",share:0.21},{label:"Referral",share:0.08}],
+      trafficSources: mobile ? null : [{label:"Organic search",share:0.37},{label:"Direct",share:0.55-social},
+        {label:"Social",share:social},{label:"Referral",share:0.08}].sort((a,b) => b.share - a.share),
       countries: [{label:"United Kingdom",share:0.42},{label:"Nigeria",share:0.32},
         {label:"United States",share:0.14},{label:"Canada",share:0.08},{label:"Ghana",share:0.04}],
     });
