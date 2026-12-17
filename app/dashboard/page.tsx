@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { platforms } from "@/lib/site-content";
 import { productIds } from "@/lib/hq-analytics";
 import AnalyticsDashboard, { type DashboardProduct } from "./AnalyticsDashboard";
-import styles from "./dashboard.module.css";
+import { redirect } from "next/navigation";
+import { authenticate, clearSession, hasSession } from "@/lib/hq-session";
+import "./dashboard.css";
 
 export const metadata: Metadata = {
   title: "Product analytics",
@@ -42,16 +44,40 @@ const products: DashboardProduct[] = productIds.map((id) => {
   };
 });
 
-export default function DashboardPage() {
+async function login(form: FormData) {
+  "use server";
+  const password = form.get("password");
+  if (typeof password !== "string" || !await authenticate(password)) redirect("/dashboard?retry=1");
+  redirect("/dashboard");
+}
+
+async function logout() {
+  "use server";
+  await clearSession();
+  redirect("/dashboard");
+}
+
+export default async function DashboardPage({ searchParams }: {
+  searchParams: Promise<{ retry?: string }>;
+}) {
+  const signedIn = await hasSession();
+  const retry = (await searchParams).retry;
+  const brand = <a className="hq-brand" href="/"><img src="/showcase/icon.webp" alt="" width="34" height="34" />Flurzi<sup>HQ</sup></a>;
+  if (!signedIn) return (
+    <div className="insights access">
+      <form action={login}>
+        {brand}
+        <h1>Staff sign-in</h1>
+        <label htmlFor="password">Password</label>
+        <input id="password" name="password" type="password" required maxLength={256} autoComplete="current-password" />
+        {retry && <p role="alert">Unable to sign in. Check your password or try again in a minute.</p>}
+        <button>Sign in →</button>
+      </form>
+    </div>
+  );
   return (
-    <div className={styles.dashboard}>
-      <div className={styles.hero}>
-        <div className={styles.shell}>
-          <p className={styles.eyebrow}>Flurzi HQ / Dashboard</p>
-          <h1>Product analytics</h1>
-          <p className={styles.intro}>Track audience, engagement and growth across your products.</p>
-        </div>
-      </div>
+    <div className="insights">
+      <header>{brand}<form action={logout}><button>Sign out</button></form></header>
       <AnalyticsDashboard products={products} />
     </div>
   );

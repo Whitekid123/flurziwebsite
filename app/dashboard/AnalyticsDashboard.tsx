@@ -1,5 +1,6 @@
 "use client";
 
+import { sampleReports } from "./sample";
 import { useEffect, useState } from "react";
 import {
   analyticsPeriods,
@@ -10,10 +11,11 @@ import {
   type AnalyticsPeriod,
   type AnalyticsPlatform,
   type AnalyticsResponse,
+  type Metric,
   type ProductAnalytics,
   type ProductId,
 } from "@/lib/hq-analytics";
-import styles from "./dashboard.module.css";
+
 
 export type DashboardProduct = {
   id: ProductId;
@@ -44,85 +46,110 @@ const messages: Record<Connection, string> = {
   error: "Analytics could not be refreshed. Try again or wait for the next update.",
 };
 
-function MetricValue({ value, format }: {
-  value: number | null | undefined;
-  format: "count" | "rate" | "growth";
-}) {
-  if (value === null || value === undefined) {
-    return <span className={styles.missing}><span aria-hidden="true">—</span><span className="sr-only">Unavailable</span></span>;
-  }
+const definitions: Record<Metric, string> = {
+  uniqueVisitors: "Distinct visitors or devices during this period. One person may use several devices.",
+  activeUsers: "Distinct users who played a game, opened a story or used a workforce tool.",
+  newRegistrations: "Accounts that completed registration during the period.",
+  sessions: "Visits, including repeat visits. A new session starts after 30 minutes of inactivity.",
+  returningUsers: "Active users who also used the product before this period.",
+  engagementRate: "Share of sessions with at least one meaningful product action.",
+  retentionRate: "Share of users active in the previous period who returned in this one.",
+  conversionRate: "Share of distinct visitors who completed registration during this period.",
+  appInstalls: "New installations reported by the app stores. Coverage varies by device.",
+  appUninstalls: "Removals reported by stores. Reporting delays can affect the latest period.",
+  searchImpressions: "Times the website appeared in unpaid search results.",
+  searchClicks: "Clicks from unpaid search results to the website.",
+  organicVisits: "Sessions attributed to unpaid search. Multiple clicks can belong to one session.",
+  organicGrowthRate: "Change in organic visits relative to the preceding period. Requires a nonzero baseline.",
+};
+
+const groups = [
+  ["Audience", ["uniqueVisitors", "activeUsers", "newRegistrations", "sessions", "returningUsers"]],
+  ["Engagement & retention", ["engagementRate", "retentionRate", "conversionRate"]],
+  ["Mobile adoption", ["appInstalls", "appUninstalls"]],
+  ["Search visibility", ["searchImpressions", "searchClicks", "organicVisits", "organicGrowthRate"]],
+] as const;
+
+function metricInfo(key: Metric) {
+  const [, label, format = "count"] = [...headlineMetrics, ...detailMetrics].find(([id]) => id === key)!;
+  return { label, format };
+}
+
+function valueText(key: Metric, value?: number | null) {
+  if (value == null) return "—";
+  const { format } = metricInfo(key);
   return (format === "count" ? counts : format === "rate" ? percentages : growth).format(value);
 }
 
-function Breakdown({ title, rows }: {
-  title: string;
-  rows: ProductAnalytics["trafficSources"] | undefined;
-}) {
-  return (
-    <section className={styles.breakdown}>
-      <h4>{title}</h4>
-      {rows == null ? <p>Data unavailable</p> : rows.length === 0 ? <p>No activity recorded</p> :
-        <ul>
-          {rows.slice(0, 5).map(({ label, share }, index) => (
-            <li key={`${label}-${index}`}>
-              <span>{label}</span><span>{percentages.format(share)}</span>
-              <progress aria-hidden="true" value={share} max={1} />
-            </li>
-          ))}
-        </ul>}
-    </section>
-  );
+function Change({ item, metric }: { item?: ProductAnalytics; metric: Metric }) {
+  const before = item?.previous?.[metric];
+  const now = item?.metrics[metric];
+  if (before == null || now == null) return null;
+  const diff = now - before;
+  const text = metricInfo(metric).format === "count"
+    ? before === 0 ? "No baseline" : growth.format(diff / before)
+    : (diff > 0 ? "+" : "") + (diff * 100).toFixed(1) + " pp";
+  return <small title={"Previous: " + valueText(metric, before)}>{text}</small>;
 }
 
-function ProductCard({ product, analytics, connection }: {
-  product: DashboardProduct;
-  analytics: ProductAnalytics | undefined;
-  connection: Connection;
-}) {
-  const status = analytics?.status ?? "unavailable";
-  const statusLabel = analytics ? { current: "Up to date", delayed: "Delayed", unavailable: "Data unavailable" }[status]
-    : connection === "loading" ? "Checking data" : connection === "unconnected" ? "Awaiting connection" : "Data unavailable";
-  const metrics = status === "unavailable" ? undefined : analytics?.metrics;
-
-  return (
-    <article className={styles.card} data-product={product.id} aria-labelledby={product.id}>
-      <div className={styles.cardHeader}>
-        <p>{product.label}</p>
-        <span className={styles.status} data-status={status}>{statusLabel}</span>
-        <h3 id={product.id}>{product.name}</h3>
-        {analytics?.asOf && <p>Data through <time dateTime={analytics.asOf}>{updatedAt.format(new Date(analytics.asOf))} UTC</time></p>}
+function Distribution({ title, rows }: { title: string; rows?: ProductAnalytics["countries"] }) {
+  return <section className="panel">
+    <h3>{title}</h3>
+    <p>Share of sessions · top five</p>
+    {!rows?.length && <p>{rows ? "No recorded sessions" : "Breakdown unavailable"}</p>}
+    {rows?.slice(0, 5).map(({ label, share }, index) => (
+      <div className="distribution" key={index}>
+        <b>{label}</b><strong>{percentages.format(share)}</strong>
+        <progress aria-hidden="true" value={share} max={1} />
       </div>
-      <dl className={styles.headlines}>
-        {headlineMetrics.map(([key, label]) => (
-          <div key={key}><dt>{label}</dt><dd><MetricValue value={metrics?.[key]} format="count" /></dd></div>
-        ))}
-      </dl>
-      <details className={styles.details}>
-        <summary>Traffic, engagement & growth</summary>
-        <dl className={styles.detailMetrics}>
-          {detailMetrics.map(([key, label, format]) => (
-            <div key={key}><dt>{label}</dt><dd><MetricValue value={metrics?.[key]} format={format} /></dd></div>
-          ))}
-        </dl>
-        <Breakdown title="Traffic sources" rows={metrics && analytics?.trafficSources} />
-        <Breakdown title="Top countries" rows={metrics && analytics?.countries} />
-      </details>
-      <nav className={styles.productLinks} aria-label={`${product.name} links`}>
-        {product.links.map(({ label, url }) => (
-          <a key={url} href={url} target="_blank" rel="noopener noreferrer">
-            {label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        ))}
-      </nav>
-    </article>
-  );
+    ))}
+  </section>;
 }
 
-function ProductOverview({ products, period, platform }: {
+function Report({ product, item }: { product: DashboardProduct; item?: ProductAnalytics }) {
+  const metrics = item?.metrics;
+  const clicks = metrics?.searchClicks;
+  const impressions = metrics?.searchImpressions;
+  const installs = metrics?.appInstalls;
+  const removals = metrics?.appUninstalls;
+  return <>
+    <nav className="destinations" aria-label={product.name + " destinations"}>
+      {product.links.map(({label, url}) => <a href={url} key={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
+    </nav>
+    <div className="reports">
+      {groups.map(([title, keys]) => <section className="panel" key={title}>
+        <h3>{title}</h3>
+        {keys.map(key => <details key={key}>
+          <summary>{metricInfo(key).label}<strong>{valueText(key, metrics?.[key])}</strong>
+            <Change item={item} metric={key} />
+          </summary>
+          <p>{definitions[key]}</p>
+        </details>)}
+        {title === "Mobile adoption" && <details>
+          <summary>Net installs<strong>{installs != null && removals != null ? counts.format(installs - removals) : "—"}</strong></summary>
+          <p>Reported installs minus removals. Compare sources with matching coverage.</p>
+        </details>}
+        {title === "Search visibility" && <details>
+          <summary>Search click-through rate<strong>{clicks != null && impressions ? percentages.format(clicks / impressions) : "—"}</strong></summary>
+          <p>Search clicks divided by impressions. A low rate can point to titles or snippets worth reviewing.</p>
+        </details>}
+      </section>)}
+      <Distribution title="Traffic sources" rows={item?.trafficSources} />
+      <Distribution title="Top countries" rows={item?.countries} />
+    </div>
+  </>;
+}
+
+function ProductOverview({ products, period, platform, selected, select, sample, toggle }: {
+  sample: boolean;
+  toggle: () => void;
+  selected: ProductId | "all";
+  select: (id: ProductId | "all") => void;
   products: DashboardProduct[];
   period: AnalyticsPeriod;
   platform: AnalyticsPlatform;
 }) {
+
   const [connection, setConnection] = useState<Connection>("loading");
   const [data, setData] = useState<AnalyticsResponse>();
   const [attempt, setAttempt] = useState(0);
@@ -142,6 +169,7 @@ function ProductOverview({ products, period, platform }: {
         if (controller.signal.aborted) return;
         if ([401, 403, 404, 501].includes(response.status)) {
           setData(undefined);
+          if (response.status === 401) window.location.replace("/dashboard");
           setConnection(response.status === 401 || response.status === 403 ? "restricted" : "unconnected");
           return;
         }
@@ -157,43 +185,81 @@ function ProductOverview({ products, period, platform }: {
       }
     }
 
+    function recheck() {
+      if (document.visibilityState === "visible") setAttempt(n => n + 1);
+    }
+    document.addEventListener("visibilitychange", recheck);
     void refresh();
     return () => {
+      document.removeEventListener("visibilitychange", recheck);
       controller.abort();
       window.clearTimeout(nextRefresh);
     };
   }, [attempt, period, platform]);
 
-  return (
-    <>
-      <div className={styles.connection}>
-        <p role="status">
-          {messages[connection]} {connection === "error" && data ? "Showing the last successful update." : ""}
-        </p>
-        <button type="button" disabled={connection === "loading" || connection === "refreshing"}
-          onClick={() => setAttempt((current) => current + 1)}>
-          <span aria-hidden="true">↻</span> Refresh
-        </button>
-      </div>
-      <div className={styles.cards}>
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} connection={connection}
-            analytics={data?.products.find(({ id }) => id === product.id)} />
-        ))}
-      </div>
-    </>
-  );
+  const demo = sample && connection === "unconnected";
+  const results = demo ? sampleReports(period, platform) : data?.products;
+  const rows = products.map(product => {
+    const source = results?.find(item => item.id === product.id);
+    const item = source?.status === "unavailable" ? undefined : source;
+    return { product, item };
+  });
+  const current = rows.find(row => row.product.id === selected);
+  return <>
+    <div className="notice">
+      <p role="status">{demo ? "Sample data · Illustrative figures only" : messages[connection]} {connection === "error" && data && "Showing the last successful update."}</p>
+      {connection === "unconnected" && <button onClick={toggle}>{demo ? "Exit sample" : "Explore sample data"}</button>}
+      <button disabled={connection === "loading" || connection === "refreshing"}
+        onClick={() => setAttempt(n => n + 1)}>↻ Refresh</button>
+    </div>
+    <nav className="tabs" aria-label="Product reports">
+      <button aria-pressed={!current} onClick={() => select("all")}>Overview</button>
+      {rows.map(({product}) => <button key={product.id} aria-pressed={selected === product.id}
+        onClick={() => select(product.id)}>{product.name}</button>)}
+    </nav>
+    <div className="context">
+      <h2>{current?.product.name ?? "Product comparison"}</h2>
+      <p>Changes vs previous {period === "day" ? "24 hours" : period === "week" ? "7 days" : "30 days"} · pp = percentage points · — unavailable</p>
+    </div>
+    {!current && <div className="comparison">
+      {headlineMetrics.map(([key, label]) => {
+        const maximum = Math.max(1, ...rows.map(row => row.item?.metrics[key] ?? 0));
+        return <section key={key} className="panel">
+          <h3>{label}</h3>
+          <p>{definitions[key]}</p>
+          {rows.map(({product, item}) => {
+            const value = item?.metrics[key];
+            return <div className="distribution" key={product.id} data-product={product.id}>
+              <b>{product.name}</b><strong>{valueText(key, value)}</strong><Change item={item} metric={key} />
+              {value == null ? <div className="blank" /> : <progress aria-hidden="true" value={value} max={maximum} />}
+            </div>;
+          })}
+        </section>;
+      })}
+    </div>}
+    <div className="sources">
+      {(current ? [current] : rows).map(({product, item}) =>
+        <button key={product.id} disabled={!!current} onClick={() => select(product.id)}>
+          <b>{product.name} {current ? "" : "→"}</b>
+          <span>{!item ? "Data unavailable" : demo ? "Sample data" : connection === "error" ? "Last saved" :
+            item.status === "delayed" ? "Delayed" : "Data through"} {item?.asOf && updatedAt.format(new Date(item.asOf)) + " UTC"}</span>
+        </button>)}
+    </div>
+    {current && <Report {...current} />}
+  </>;
 }
 
 export default function AnalyticsDashboard({ products }: { products: DashboardProduct[] }) {
+  const [sample, setSample] = useState(false);
+  const [selected, select] = useState<ProductId | "all">("all");
   const [period, setPeriod] = useState<AnalyticsPeriod>("week");
   const [platform, setPlatform] = useState<AnalyticsPlatform>("all");
 
   return (
-    <section className={`${styles.shell} ${styles.overview}`} aria-labelledby="overview-heading">
-      <div className={styles.toolbar}>
-        <h2 id="overview-heading">Product overview</h2>
-        <div className={styles.filters}>
+    <section className="workspace" aria-labelledby="overview-heading">
+      <div className="toolbar">
+        <div><p>Last {period === "day" ? "24 hours" : period === "week" ? "7 days" : "30 days"} · UTC</p><h1 id="overview-heading">Product analytics</h1></div>
+        <div className="filters">
           <fieldset>
             <legend className="sr-only">Reporting period</legend>
             {analyticsPeriods.map((value) => (
@@ -212,7 +278,7 @@ export default function AnalyticsDashboard({ products }: { products: DashboardPr
           </select>
         </div>
       </div>
-      <ProductOverview key={`${period}-${platform}`} products={products} period={period} platform={platform} />
+      <ProductOverview sample={sample} toggle={() => setSample(value => !value)} selected={selected} select={select} key={`${period}-${platform}`} products={products} period={period} platform={platform} />
     </section>
   );
 }

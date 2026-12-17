@@ -1,10 +1,26 @@
 # Flurzi HQ analytics handoff
 
-The dashboard lives at `/dashboard`. The HQ menu and footer both link to it. Product cards link to the public products, documented app stores and available admin or workspace entry points.
+The dashboard lives at `/dashboard`. Bookmark this unlisted staff route. The public navigation and sitemap omit it. Product cards link to the public products, documented app stores and available admin or workspace entry points.
+
+## Staff access
+
+Set a unique password of 16–256 characters in a password manager. In Bash, run the following locally. Store both output values as encrypted server environment variables for the intended deployment and redeploy. Use separate secrets for preview and production.
+
+```bash
+read -rs -p 'HQ password ' hq_password
+printf '%s' "$hq_password" | node scripts/hq-access.mjs
+unset hq_password
+```
+
+Missing secrets lock the dashboard. Passwords are checked with scrypt. The signed HTTPS-only cookie expires after 30 minutes. Signing out clears that browser's cookie. Rotate the session key to invalidate every session. The built-in limit of five attempts per minute is shared per running process. Before connecting production data, configure distributed rate limiting on POST /dashboard and use individual staff identities with MFA and revocable sessions for multi-user access.
+
+## Reading the reports
+
+The comparison bars scale to the largest product value per metric. Visitors can overlap across products. Choose a product and expand any metric to see its definition. The optional previous object uses the same keys as metrics for the preceding equal-length window. Changes for counts are relative percentages, while changes for rates use percentage points. Session attribution drives countries and traffic shares. Use comparable store coverage for net installs and the same search property for impressions and clicks. The sample switch is available only with an unconnected endpoint. All sample values are synthetic.
 
 ## Data endpoint
 
-Implement an authenticated, same-origin `GET /api/hq/analytics?period=week&platform=all`. The frontend contract and metric keys are in [lib/hq-analytics.ts](../lib/hq-analytics.ts). Enforce the HQ analytics role on every request, including direct API calls. Return `401` for a missing session and `403` for insufficient access. Use `Cache-Control: private, no-store`. Keep product credentials and provider calls on the server and return aggregate figures only. Add any full-page sign-in gate through HQ's authentication when it is available.
+The existing authenticated handler reserves a same-origin `GET /api/hq/analytics?period=week&platform=all`. The frontend contract and metric keys are in [lib/hq-analytics.ts](../lib/hq-analytics.ts). Enforce the HQ analytics role on every request, including direct API calls. Return `401` for a missing session and `403` for insufficient access. Use `Cache-Control: private, no-store`. Keep product credentials and provider calls on the server and return aggregate figures only. Replace the 501 response in app/api/hq/analytics/route.ts after the session check.
 
 - `period` accepts `day`, `week` or `month`. Use the trailing 1, 7 or 30 days ending at the applicable source cutoff in UTC.
 - `platform` accepts `all`, `web`, `ios` or `android`. Restrict metrics to the selected platform. Deduplicate where supported. Return a missing value if the source cannot reliably provide a combined unique count.

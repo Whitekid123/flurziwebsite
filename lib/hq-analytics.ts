@@ -14,6 +14,8 @@ export const headlineMetrics = [
 ] as const;
 
 export const detailMetrics = [
+  ["sessions", "Sessions", "count"],
+  ["returningUsers", "Returning users", "count"],
   ["engagementRate", "Engagement rate", "rate"],
   ["retentionRate", "Retention rate", "rate"],
   ["conversionRate", "Conversion rate", "rate"],
@@ -25,7 +27,7 @@ export const detailMetrics = [
   ["organicGrowthRate", "Organic traffic growth", "growth"],
 ] as const;
 
-type Metric = (typeof headlineMetrics)[number][0] | (typeof detailMetrics)[number][0];
+export type Metric = (typeof headlineMetrics)[number][0] | (typeof detailMetrics)[number][0];
 type Breakdown = { label: string; share: number };
 
 export type ProductAnalytics = {
@@ -33,6 +35,7 @@ export type ProductAnalytics = {
   status: (typeof productStatuses)[number];
   asOf: string | null;
   metrics: Partial<Record<Metric, number | null>>;
+  previous?: ProductAnalytics["metrics"];
   trafficSources: Breakdown[] | null;
   countries: Breakdown[] | null;
 };
@@ -62,7 +65,12 @@ function isProduct(value: unknown): value is ProductAnalytics {
     return false;
   }
 
-  const metrics = value.metrics;
+  if (value.status !== "unavailable" && value.asOf === null) return false;
+  return validMetrics(value.metrics) && (value.previous === undefined ||
+    (isRecord(value.previous) && validMetrics(value.previous)));
+}
+
+function validMetrics(metrics: Record<string, unknown>) {
   return [...headlineMetrics, ...detailMetrics].every(([key, , format = "count"]) => {
     const number = metrics[key];
     if (number === null || number === undefined) return true;
