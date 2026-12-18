@@ -20,7 +20,27 @@ The optional trends object accepts sessions, newRegistrations and organicVisits 
 
 ## Data endpoint
 
-The existing authenticated handler reserves a same-origin `GET /api/hq/analytics?period=week&platform=all`. The frontend contract and metric keys are in [lib/hq-analytics.ts](../lib/hq-analytics.ts). Enforce the HQ analytics role on every request, including direct API calls. Return `401` for a missing session and `403` for insufficient access. Use `Cache-Control: private, no-store`. Keep product credentials and provider calls on the server and return aggregate figures only. Replace the 501 response in app/api/hq/analytics/route.ts after the session check.
+The staff page calls `GET /api/hq/analytics?period=week&platform=all`. The [route](../app/api/hq/analytics/route.ts) checks the signed staff cookie, validates filters and combines up to three independent read-only feeds through [hq-providers.ts](../lib/hq-providers.ts). No database, scheduled import or provider SDK is required. Each product owns its history and aggregation.
+
+### Connect one product
+
+1. Set staff authentication first. In server settings, configure one URL and its matching token from the table. Use the complete HTTPS reporting endpoint, for example `https://example.org/api/internal/analytics/summary`. Keep credentials out of URLs. The local test uses HTTP on 127.0.0.1 outside Vercel.
+2. Restart the server or redeploy. HQ appends the selected period and platform, sends an HTTP GET with `Authorization: Bearer <token>` and expects a single product object as JSON. Return the inner object from the example below. Only HQ wraps the objects in a products array. The product ID must match its configuration. Missing breakdowns must be explicit nulls.
+3. Sign in as staff and compare the returned metrics against the product for the same cutoff. Add the next pair when ready. Grant only aggregate read access. Make sure labels contain no personal data.
+
+| ID | URL setting | Secret setting |
+|---|---|---|
+| flurzirush | HQ_FLURZIRUSH_URL | HQ_FLURZIRUSH_TOKEN |
+| endnovel | HQ_ENDNOVEL_URL | HQ_ENDNOVEL_TOKEN |
+| flurzi360 | HQ_FLURZI360_URL | HQ_FLURZI360_TOKEN |
+
+Requests run concurrently with a six-second timeout each and a 512 KiB limit per body. Redirects are refused. Each result passes the [schema](../lib/hq-analytics.ts) before projection onto approved fields. Missing conversion and organic growth are calculated from valid counts where possible. Explicit nulls remain unknown. Trend totals must match their metric and interval count.
+
+Responses are private and uncached. Anonymous or demo requests receive 401. Invalid or duplicate filters receive 400. No configuration returns 501 for the sample switch. Invalid settings, timeouts and failed responses affect only the corresponding product. Partial success returns 200 with the available reports. When every configured request fails, 502 triggers the dashboard retry state. Logs identify the failing product. Missing filters default to week and all.
+
+### Local backend verification
+
+After `npm ci`, `npm run build` and `npx playwright install chromium`, run `node scripts/check-hq-api.mjs` with port 3194 free. Alternatively set CHROMIUM_PATH to the installed browser. The script launches the built app and temporary local feeds, generates throwaway staff credentials and exercises partial failures, timeouts, filtering, sanitisation, authentication and derived metrics. Simulated source warnings are expected.
 
 - `period` accepts `day`, `week` or `month`. Use the trailing 1, 7 or 30 days ending at the applicable source cutoff in UTC.
 - `platform` accepts `all`, `web`, `ios` or `android`. Restrict metrics to the selected platform. Deduplicate where supported. Return a missing value if the source cannot reliably provide a combined unique count.

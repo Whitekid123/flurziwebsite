@@ -2,7 +2,7 @@
 
 ## Scope and results
 
-The active app was extracted from main at 5e44998. The distribution adds setup and verification guidance and portable checks. All checks below used the production build or the live site.
+The website baseline is main at 5e44998. Release 52c2cf6 adds the reporting backend. The public site checks below cover the baseline. The production build and local reporting tests passed on 52c2cf6. The distribution adds setup and verification guidance and portable checks. All checks below used the production build or the live site.
 
 | Check | Result |
 |---|---|
@@ -13,7 +13,7 @@ The active app was extracted from main at 5e44998. The distribution adds setup a
 | Contact handler | Mock test passed for invalid origin, failed challenge and simulated delivery. Real mail delivery and a live Turnstile interaction are pending. |
 | Live Command Center demo | Login, CSV contents, map selection, SEO filter, product navigation, trend control, sign-out and anonymous API denial passed |
 | Extracted Command Center | Both demo and temporary local staff configurations passed password rejection, valid login, all 12 period/platform combinations, five insight panels at four widths, CSV download and sign-out |
-| Private endpoint | Anonymous and demo requests returned 401. Signed-in local staff received the expected 501 pending integration. |
+| Private endpoint | Anonymous and demo requests returned 401. Signed-in local staff received the expected 501 when no feeds were configured. Three local reporting endpoints exercised full, partial, mismatched, unavailable and timed-out responses. |
 
 ## Reproduce
 
@@ -26,7 +26,7 @@ npm run test:podcast -- http://127.0.0.1:3000
 node scripts/check-contact.mjs
 ```
 
-For the local dashboard check in Bash, use the demo or local staff password for the current server configuration. The staff test expects the original 501 stub. Update its assertion after implementing the aggregator.
+For the local dashboard check in Bash, use the demo or local staff password for the current server configuration. The staff test expects 501 with all product URLs and tokens unset. For configured local test feeds use node scripts/check-hq-api.mjs instead.
 
 ```bash
 read -rs -p 'Local test password ' HQ_TEST_PASSWORD
