@@ -8,7 +8,7 @@ declare global { interface Window { turnstile?: {
   render: (el: HTMLElement, options: Record<string, unknown>) => string;
   reset: (id: string) => void; remove: (id: string) => void;
 }; } }
-export default function ContactDraft({enabled, siteKey, initialTopic}: {enabled: boolean; siteKey: string; initialTopic: string}) {
+export default function ContactDraft({enabled, siteKey, initialTopic, creator = false}: {enabled: boolean; siteKey: string; initialTopic: string; creator?: boolean}) {
   const [topic, setTopic] = useState(initialTopic), [token, setToken] = useState("");
   const [state, setState] = useState<"idle"|"sending"|"success"|"error">("idle"), [message, setMessage] = useState("");
   const container = useRef<HTMLDivElement>(null), widget = useRef<string|undefined>(undefined);
@@ -29,9 +29,9 @@ export default function ContactDraft({enabled, siteKey, initialTopic}: {enabled:
     <span className="hq-eyebrow">CONTACT BY EMAIL</span>
     <h2>{initialTopic}</h2>
     <p>Open your email app to write to Flurzi Limited. We’ll fill in the subject for you.</p>
-    <a className="hq-link" href={"mailto:"+COMPANY.email+"?subject="+encodeURIComponent(initialTopic)}>Write an email ↗</a>
+    <a className="hq-link" href={"mailto:"+COMPANY.email+"?subject="+encodeURIComponent(initialTopic)+(creator?"&body="+encodeURIComponent("Name:\nCreator profile URL:\nMain platform:\nHow I would promote the podcast:\n"):"")}>Write an email ↗</a>
     <p>You can also copy our address <strong style={{overflowWrap:"anywhere"}}>{COMPANY.email}</strong></p>
-    <Link className="hq-link" href="/products">Find product support ↗</Link>
+    {!creator && <Link className="hq-link" href="/products">Find product support ↗</Link>}
   </div>;
   return <form className="hq-contact-draft" aria-busy={state === "sending"} onChange={() => {requestId.current = ""; if (state !== "sending") {setState("idle"); setMessage("");}}} onSubmit={async event => {
     event.preventDefault();
@@ -55,10 +55,10 @@ export default function ContactDraft({enabled, siteKey, initialTopic}: {enabled:
     }
   }}>
     <fieldset disabled={state === "sending"}>
-      <label htmlFor="contact-topic">What would you like to discuss?<select id="contact-topic" name="topic" value={topic} onChange={e => setTopic(e.target.value)}>{[...Object.values(enquiryTopics), ...platforms.map(p => p.enquiry)].map(t => <option key={t}>{t}</option>)}</select></label>
+      {creator ? <input type="hidden" name="topic" value={initialTopic}/> : <label htmlFor="contact-topic">What would you like to discuss?<select id="contact-topic" name="topic" value={topic} onChange={e => setTopic(e.target.value)}>{[...Object.values(enquiryTopics), ...platforms.map(p => p.enquiry)].map(t => <option key={t}>{t}</option>)}</select></label>}
       <div className="hq-form-row"><label htmlFor="contact-name">Name<input id="contact-name" name="name" autoComplete="name" required maxLength={120}/></label><label htmlFor="contact-email">Email<input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={200}/></label></div>
       <label htmlFor="contact-organisation">Organisation <span>(optional)</span><input id="contact-organisation" name="organisation" autoComplete="organization" maxLength={160}/></label>
-      <label htmlFor="contact-message">Your enquiry<textarea id="contact-message" name="message" rows={6} required maxLength={5000} placeholder="Tell us what you would like to discuss."/></label>
+      <label htmlFor="contact-message">{creator ? "Your creator profile and promotion idea" : "Your enquiry"}<textarea id="contact-message" name="message" rows={6} required maxLength={5000} placeholder={creator ? "Include your public profile link, main platform and how you’d share the podcast." : "Tell us what you would like to discuss."}/></label>
       <div className="hq-contact-trap" aria-hidden="true"><label>Leave this blank<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
       <p className="hq-form-explanation">We use your details to respond to this enquiry. Please do not include passwords, payment details or sensitive worker records. <Link href="/privacy-policy">Privacy information</Link></p>
       <div ref={container} className="hq-contact-challenge"/>

@@ -8,10 +8,8 @@ import {episodeSummary} from '@/lib/podcast/summary';
 import {durationLabel} from '@/lib/podcast/feed';
 import {siteOrigin} from '@/lib/site-url';
 import {PodcastPlatforms,PodcastSchema} from '@/components/Podcast';
-export const revalidate=900;
-// New feed episodes are rendered on demand without a deployment.
-export const dynamicParams=true;
-export async function generateStaticParams(){return (await getPodcast()).episodes.map(e=>({slug:e.slug}));}
+// Render against the shared RSS data cache without a second page cache.
+export const dynamic = "force-dynamic";
 async function episode(slug:string){const episodes=(await getPodcast()).episodes;const e=episodes.find(e=>e.slug===slug);if(e)return e;const moved=episodes.find(e=>e.slug.split('-').at(-1)===slug.split('-').at(-1));if(moved)permanentRedirect('/podcast/'+moved.slug);notFound();}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const e=await episode((await params).slug);const description=episodeSummary(e.title,e.description);return {title:e.title+' | Flurzi Podcast',description,alternates:{canonical:'/podcast/'+e.slug},openGraph:{type:'article',title:e.title,description,url:'/podcast/'+e.slug,images:[{url:e.image,alt:e.title}],publishedTime:e.published},twitter:{card:'summary_large_image',title:e.title,description,images:[e.image]}};}
 export default async function EpisodePage({params}:{params:Promise<{slug:string}>}){

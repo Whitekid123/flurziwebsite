@@ -1,5 +1,5 @@
 import {contactConfig} from "@/lib/contact-config";
-import {enquiryTopics} from "@/lib/contact-topics";
+import {CREATOR_TOPIC, enquiryTopics} from "@/lib/contact-topics";
 import {platforms} from "@/lib/site-content";
 
 export const runtime = "nodejs";
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     if (!result.success || result.action !== "contact" || result.hostname !== new URL(origin).hostname) return reply(400, "The security check expired or failed. Please try it again.");
     const delivery = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: {Authorization: `Bearer ${config.apiKey}`, "Content-Type": "application/json", "Idempotency-Key": `contact-${requestId}`},
-      body: JSON.stringify({from: config.from, to: [config.to], reply_to: (email as string).trim(), subject: `FLURZIHQ website: ${topic}`,
+      body: JSON.stringify({from: config.from, to: [topic === CREATOR_TOPIC ? config.creatorTo : config.to], reply_to: (email as string).trim(), subject: `FLURZIHQ website: ${topic}`,
         text: `Name: ${(name as string).trim()}\nReply email: ${(email as string).trim()}\nOrganisation: ${(organisation as string).trim() || "Not supplied"}\nTopic: ${topic}\n\n${message.trim()}`}),
       signal: AbortSignal.timeout(10000),
     });

@@ -9,7 +9,7 @@ const load = unstable_cache(async()=>{
   const response=await fetch(feedUrl,{cache:'no-store',signal:AbortSignal.timeout(8000)});
   if(!response.ok) throw new Error(`Podcast upstream HTTP ${response.status}`);
   return parseFeed(await response.text());
-},['flurzi-podcast-v1'],{revalidate:900,tags:['podcast']});
+},['flurzi-podcast-v2'],{revalidate:900,tags:['podcast']});
 export const getPodcast=cache(async():Promise<Podcast>=>{
   try {return await load();}
   catch(error){console.error('Podcast feed unavailable, using bundled snapshot',error);return snapshot as Podcast;}

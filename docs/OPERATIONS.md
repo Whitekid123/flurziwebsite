@@ -14,6 +14,10 @@ For Google data, verify the URL-prefix property https://flurziwebsite.vercel.app
 
 Set RESEND_API_KEY, CONTACT_FROM (a verified sender), CONTACT_TO (the approved recipient), TURNSTILE_SECRET_KEY and NEXT_PUBLIC_TURNSTILE_SITE_KEY in Vercel production settings. Allow flurziwebsite.vercel.app on the Turnstile widget. CONTACT_ALLOWED_ORIGINS defaults to the configured SITE_URL or the public Vercel origin. If already set, include https://flurziwebsite.vercel.app explicitly. Redeploy. Check a real test enquiry with the receiving team before assuming inbox delivery.
 
+## Flurzi Creators
+
+The public /creators page introduces the podcast campaign and links to the separate Creators app preview. Its interest form uses the existing Turnstile and Resend enquiry pipeline. Set CREATOR_ENQUIRY_TO to send creator interest to a dedicated inbox. With no override, submissions use CONTACT_TO. If online delivery is unconfigured, the page offers a prefilled email to the published Flurzi contact address. The email workflow leaves verification and onboarding with the Flurzi team.
+
 ## Verification
 
 The production build passed. Chromium checks at 390 and 1440 pixels confirmed automatic WebGL activation, philosophy animation, pause and reduced motion. Mobile activation is automatic again, superseding the tap-only behaviour in the initial release. The old homepage Lighthouse result predates this change. Run node scripts/check-contact.mjs for the isolated mail-provider simulation, and node scripts/search-health.mjs for the public sitemap checks. Real provider credentials are unnecessary for either check.
@@ -22,7 +26,7 @@ The production build passed. Chromium checks at 390 and 1440 pixels confirmed au
 
 The podcast name uses “The Part They Skip” in metadata and structured data while preserving the stylised branding. Episode descriptions select complete sentences, skip the voicemail invitation, and use a short editorial fallback when necessary. The corporate telephone is +44 24 7510 7676.
 
-Podcast pages, the catalogue and sitemap read the same validated RSS source with 15-minute cache revalidation. New episode URLs are generated on demand, including their metadata and PodcastEpisode data. Revalidation is request-driven, so publication is eventually reflected rather than guaranteed at an exact minute. The podcast synchronisation workflow requests and verifies the catalogue, sitemap and all feed episode pages every 30 minutes when GitHub Actions is enabled. A newly published episode can briefly cause an alert while stale caches refresh. Review the next run before treating this as a persistent fault. GitHub schedules can be delayed.
+Podcast pages, the catalogue and sitemap render on request and share one validated RSS cache with 15-minute revalidation. New episode URLs and their metadata and PodcastEpisode data appear from the feed without a deployment. Revalidation is request-driven, so publication is eventually reflected rather than guaranteed at an exact minute. The podcast synchronisation workflow requests and verifies the catalogue, sitemap and all feed episode pages every 30 minutes when GitHub Actions is enabled. A newly published episode can briefly cause an alert while stale caches refresh. Review the next run before treating this as a persistent fault. GitHub schedules can be delayed.
 
 Account activation remains separate from code validation. Resend requires a company account and sender-domain DNS verification. Turnstile requires a company Cloudflare account and a widget allowed on the live hostname. Add the five contact settings described above to Vercel and redeploy, then verify an enquiry arrives in the approved inbox. Use company-controlled accounts, with recovery and administration retained by the company.
 
