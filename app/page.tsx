@@ -123,5 +123,12 @@ export default async function Home() {
         <a href="/contact" className="pill">Get in touch</a>
       </div>
     </section>
+    <section className="home-creators" aria-labelledby="home-creators-title">
+      <div>
+        <h2 id="home-creators-title">Flurzi Creators</h2>
+        <p>Promote The Part They Skip to your audience. Earn £50 per 100,000 verified qualifying listeners.</p>
+      </div>
+      <Link className="text-link" href="/creators">Explore the Creators Network</Link>
+    </section>
   </div>;
 }

@@ -116,3 +116,13 @@
  .editorial-menu{clip-path:none!important}
  .studio-site *,.studio-site *:before,.studio-site *:after{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
+
+.footer-columns .footer-creators {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #dfff94;
+}
