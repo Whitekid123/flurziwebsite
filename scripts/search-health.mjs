@@ -11,9 +11,13 @@ async function request(url,options={}){
  if(!res.ok) throw Error(new URL(url).pathname+' returned '+res.status);
  return res;
 }
-const sitemap=new XMLParser().parse(await (await request(target+'/sitemap.xml')).text());
-const pending=sitemap.urlset.url.map(entry=>entry.loc);
-if(!pending.length||!pending.includes(root+'/newsroom')||!pending.includes(root+'/podcast'))throw Error('Incomplete sitemap');
+const sitemap = new XMLParser().parse(await (await request(target + '/sitemap.xml')).text());
+const pending = [sitemap.urlset?.url ?? []].flat().map(entry => entry.loc);
+const required = ['/', '/newsroom', '/podcast', '/creators'].map(path => root + path);
+const missing = required.filter(url => !pending.includes(url));
+if (missing.length) {
+ throw Error('Missing canonical sitemap URLs on ' + target + ': ' + missing.join(', '));
+}
 report.push('## Flurzi search health',pending.length+' sitemap entries');
 const problems=[];
 const titles=new Set();
