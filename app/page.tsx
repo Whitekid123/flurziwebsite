@@ -3,18 +3,18 @@ import Image from "next/image";
 import FoundingPhilosophy from "@/components/FoundingPhilosophy";
 import { getPodcast } from "@/lib/podcast";
 import { Loop, Race, CrystalPanel } from "@/components/Motion";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import { Preview, Shelf, Opening, Workforce, Directory } from "@/components/Showcase";
 import { siteOrigin } from "@/lib/site-url";
 import { COMPANY, platforms } from "@/lib/site-content";
 import "./showcase.css";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-  title: { absolute: "Flurzi HQ | Workforce Software, Digital Reading & Online Games" },
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Flurzi HQ | Workforce Software, Digital Reading & Online Games",
   description: "Explore Flurzi360 for HR and workforce compliance, read serial fiction on EndNovel and play browser games on FlurziRush. Meet the UK company behind all three.",
-};
+});
 
 const structuredData = {
   "@context": "https://schema.org",

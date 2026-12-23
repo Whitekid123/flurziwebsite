@@ -1,68 +1,75 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import ContactDraft from "@/components/ContactDraft";
 import { contactConfig } from "@/lib/contact-config";
 import { CREATOR_TOPIC } from "@/lib/contact-topics";
+import { pageMetadata } from "@/lib/page-metadata";
 import "./creators.css";
 
 export const dynamic = "force-dynamic";
 
 const creatorsApp = "https://flurzi-creators-ux.kamdave4real.chatgpt.site/";
-const description = "Register your interest in promoting The Part They Skip podcast with Flurzi Creators.";
 
-export const metadata: Metadata = {
-  title: "Flurzi Creators",
-  description,
-  alternates: { canonical: "/creators" },
-  openGraph: { title: "Flurzi Creators", description, url: "/creators", images: ["/podcast/artwork-0.webp"] },
-};
+export const metadata: Metadata = pageMetadata({
+  path: "/creators",
+  title: "Flurzi Creators | Podcast Creator Partnerships",
+  description: "Promote The Part They Skip podcast with Flurzi Creators. See how verified referrals qualify for rewards and register your interest.",
+});
 
 export default function CreatorsPage() {
   const contact = contactConfig();
+
   return (
-    <div className="cinema-page creators-page">
-      <section className="hq-page-intro creators-hero">
-        <div>
-          <span className="hq-eyebrow">Flurzi Creators</span>
-          <h1>Bring your audience.<br /><em>Earn for real listens.</em></h1>
-          <p>Introduce your audience to <Link href="/podcast">The Part They Skip</Link>, Flurzi’s podcast on work, money, relationships and everyday life.</p>
-          <div className="creators-actions">
-            <a className="hq-solid-link" href="#creator-interest">Register interest</a>
-            <a className="hq-link" href={creatorsApp}>Explore the Creators app ↗</a>
+    <div className="creator-network">
+      <section className="creator-hero">
+        <div className="creator-shell creator-hero-inner">
+          <div className="creator-lead">
+            <p className="creator-label">Flurzi Creators</p>
+            <h1>Share a show worth <em>listening to.</em></h1>
+            <p>Promote <Link href="/podcast">The Part They Skip</Link> to your audience and earn rewards for verified podcast referrals.</p>
+            <div className="creator-actions">
+              <a className="creator-button" href="#creator-interest">Register interest <span aria-hidden="true">↓</span></a>
+              <a className="creator-text-link" href={creatorsApp}>Explore the Creators app <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-        </div>
-        <figure>
-          <Image src="/podcast/artwork-0.webp" alt="The Part They Skip podcast cover" width={600} height={600} sizes="(max-width: 760px) 90vw, 38vw" priority />
-          <figcaption>The Part They Skip · A Flurzi podcast</figcaption>
-        </figure>
-      </section>
-
-      <section className="hq-section creators-details" aria-labelledby="creator-reward">
-        <div className="creators-reward">
-          <span className="hq-eyebrow">Podcast campaign</span>
-          <h2 id="creator-reward">£50</h2>
-          <p>per 100,000 verified qualifying listeners</p>
-        </div>
-        <div>
-          <h2>How it works</h2>
-          <ol>
-            <li><strong>Share your channel.</strong> Tell us where you publish and how you’d introduce the podcast.</li>
-            <li><strong>Get verified.</strong> Flurzi reviews your interest and follows up with onboarding and campaign terms.</li>
-            <li><strong>Promote with your referral link.</strong> The initial campaign runs for 14 days. Each qualifying listener completes at least five minutes of eligible playback through your referral.</li>
-          </ol>
-          <p>Rewards depend on campaign availability, approved funding and verified listening. Flurzi confirms eligible platforms and campaign terms during onboarding.</p>
+          <aside className="creator-offer" aria-label="Campaign at a glance">
+            <p className="creator-label">The Part They Skip · Podcast campaign</p>
+            <p className="creator-rate"><strong>£50</strong> <span>per 100,000 verified<br />qualifying listeners</span></p>
+            <dl>
+              <div><dt>Campaign window</dt><dd>14 days</dd></div>
+              <div><dt>Eligible playback</dt><dd>5 min minimum</dd></div>
+            </dl>
+          </aside>
         </div>
       </section>
 
-      <section id="creator-interest" className="hq-section hq-contact-layout creators-interest">
-        <div>
-          <span className="hq-eyebrow">Creator enquiries</span>
-          <h2>Register your interest</h2>
-          <p>Share your public creator profile, main platform and a short introduction. The Flurzi team will review your details and contact you about next steps.</p>
-          <a className="hq-link" href={creatorsApp}>Explore the Creators app ↗</a>
+      <section className="creator-shell creator-process" aria-labelledby="creator-process">
+        <h2 id="creator-process">From enquiry to referral.</h2>
+        <ol>
+          <li><h3>Share your profile</h3><p>Tell us where you publish and how you’d introduce the podcast to your audience.</p></li>
+          <li><h3>Get verified</h3><p>Flurzi reviews your profile and follows up with campaign terms and onboarding details.</p></li>
+          <li><h3>Share your link</h3><p>Once approved, use your referral link so eligible listening can be credited to you.</p></li>
+        </ol>
+      </section>
+
+      <section id="creator-interest" className="creator-interest">
+        <div className="creator-shell creator-interest-inner">
+          <div>
+            <p className="creator-label">Creator enquiries</p>
+            <h2>Tell us about your channel.</h2>
+            <p>Send your public profile, main platform and a short promotion idea. We’ll review your details and contact you about next steps.</p>
+          </div>
+          <ContactDraft enabled={contact.ready} siteKey={contact.siteKey} initialTopic={CREATOR_TOPIC} creator />
         </div>
-        <ContactDraft enabled={contact.ready} siteKey={contact.siteKey} initialTopic={CREATOR_TOPIC} creator />
+      </section>
+
+      <section className="creator-shell creator-questions" aria-labelledby="creator-questions">
+        <h2 id="creator-questions">Campaign questions</h2>
+        <div>
+          <details><summary>What counts as a qualifying listener?</summary><p>A verified listener who completes at least five minutes of eligible playback through your referral within the campaign window. Flurzi confirms eligible platforms during onboarding.</p></details>
+          <details><summary>When are campaign rewards available?</summary><p>Rewards depend on campaign availability, approved funding and verified listening. Flurzi confirms the applicable terms before you promote.</p></details>
+          <details><summary>Where do I go after approval?</summary><p>Follow the onboarding instructions from Flurzi. You can also <a href={creatorsApp}>explore the separate Creators app</a>.</p></details>
+        </div>
       </section>
     </div>
   );

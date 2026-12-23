@@ -19,3 +19,5 @@ jobs:
       - run: npm ci --ignore-scripts --omit=dev
       - name: Refresh and verify podcast catalogue
         run: node scripts/check-podcast-sync.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}

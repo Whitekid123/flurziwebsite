@@ -1,15 +1,17 @@
 import {sign} from 'node:crypto';
 import {appendFileSync} from 'node:fs';
 import {XMLParser} from 'fast-xml-parser';
+import {siteOrigin} from '../lib/site-url.ts';
 
-const root='https://flurziwebsite.vercel.app';
+const root = siteOrigin;
+const target = new URL(process.argv[2] || root).origin;
 const report=[];
 async function request(url,options={}){
  const res=await fetch(url,{signal:AbortSignal.timeout(25000),...options});
  if(!res.ok) throw Error(new URL(url).pathname+' returned '+res.status);
  return res;
 }
-const sitemap=new XMLParser().parse(await (await request(root+'/sitemap.xml')).text());
+const sitemap=new XMLParser().parse(await (await request(target+'/sitemap.xml')).text());
 const pending=sitemap.urlset.url.map(entry=>entry.loc);
 if(!pending.length||!pending.includes(root+'/newsroom')||!pending.includes(root+'/podcast'))throw Error('Incomplete sitemap');
 report.push('## Flurzi search health',pending.length+' sitemap entries');
@@ -20,13 +22,17 @@ async function worker(){
   const url=pending.shift();
   try{
    if(new URL(url).origin!==root) throw Error('Unexpected origin');
-   const response=await request(url,{redirect:'error'});
+   const path = new URL(url).pathname;
+   const response=await request(target + path,{redirect:'error'});
    const html=await response.text();
    const title=html.match(/<title>(.+?)<\/title>/)?.[1];
    if(!title||titles.has(title))throw Error('Missing or duplicate title');
    titles.add(title);
    const canonical=html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
    if(!canonical||new URL(canonical).href!==new URL(url).href)throw Error('Canonical mismatch');
+   const social = html.match(/property="og:url" content="([^"]+)"/)?.[1];
+   if (social && new URL(social).href !== new URL(url).href) throw Error('Open Graph URL mismatch');
+   if (html.includes('href="' + root + '/dashboard')) throw Error('Dashboard linked publicly');
    if(!/name="description" content="[^"]+"/.test(html)||!/<h1[ >]/.test(html))throw Error('Missing description or heading');
    if(/name="robots" content="[^"]*noindex/.test(html)||response.headers.get('x-robots-tag')?.includes('noindex'))throw Error('Indexing blocked');
   }catch(e){problems.push(url+' — '+e.message)}
@@ -34,7 +40,7 @@ async function worker(){
 }
 await Promise.all(Array.from({length:4},worker));
 report.push(...(problems.length?problems:['All listed pages passed the technical checks.']));
-if(process.env.GSC_SERVICE_ACCOUNT){
+if(target === root && process.env.GSC_SERVICE_ACCOUNT){
  const key=JSON.parse(process.env.GSC_SERVICE_ACCOUNT);
  const iat=Math.floor(Date.now()/1000);
  const encode=value=>Buffer.from(JSON.stringify(value)).toString('base64url');
