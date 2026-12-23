@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import ContactDraft from "@/components/ContactDraft";
 import { contactConfig } from "@/lib/contact-config";
@@ -27,19 +28,21 @@ export default function CreatorsPage() {
             <p className="creator-label">Flurzi Creators</p>
             <h1>Share a show worth <em>listening to.</em></h1>
             <p>Promote <Link href="/podcast">The Part They Skip</Link> to your audience and earn rewards for verified podcast referrals.</p>
+            <p className="creator-terms"><strong>£50 per 100,000 verified qualifying listeners.</strong><br />14 days to qualify, with at least 5 minutes of eligible playback per listener.</p>
             <div className="creator-actions">
               <a className="creator-button" href="#creator-interest">Register interest <span aria-hidden="true">↓</span></a>
               <a className="creator-text-link" href={creatorsApp}>Explore the Creators app <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <aside className="creator-offer" aria-label="Campaign at a glance">
-            <p className="creator-label">The Part They Skip · Podcast campaign</p>
-            <p className="creator-rate"><strong>£50</strong> <span>per 100,000 verified<br />qualifying listeners</span></p>
-            <dl>
-              <div><dt>Campaign window</dt><dd>14 days</dd></div>
-              <div><dt>Eligible playback</dt><dd>5 min minimum</dd></div>
-            </dl>
-          </aside>
+          <Image
+            className="creator-poster"
+            src="/creators/campaign-poster.jpg"
+            width={1024}
+            height={1536}
+            alt="The Part They Skip Creators Network campaign poster"
+            preload
+            unoptimized
+          />
         </div>
       </section>
 
