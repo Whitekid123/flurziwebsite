@@ -8,7 +8,7 @@ The root .pages.yml defines forms for news, FAQs and team records in [Pages CMS]
 
 The search-health workflow runs on Mondays at 07:24 UTC when GitHub Actions is enabled. It can also be started under Actions. It reads the public sitemap, checks each page and fails on missing or duplicate titles, indexing blocks, unexpected redirects, missing descriptions, missing headings or incorrect canonical links.
 
-For Google data, verify the URL-prefix property https://flurziwebsite.vercel.app/ in Search Console. If using HTML tag verification, set GOOGLE_SITE_VERIFICATION in Vercel to the content value and redeploy before verifying. Enable the Search Console API, grant the monitoring service account restricted access to this property and add its JSON credential as the GitHub Actions secret GSC_SERVICE_ACCOUNT. The workflow uses read-only access to compare two 28-day periods, allowing three days for reporting delays. Without this secret only the technical checks run. Update the monitoring URL when moving domains.
+For Google data, verify the URL-prefix property https://www.flurzihq.com/ in Search Console. If using HTML tag verification, set GOOGLE_SITE_VERIFICATION in Vercel to the content value and redeploy before verifying. Enable the Search Console API, grant the monitoring service account restricted access to this property and add its JSON credential as the GitHub Actions secret GSC_SERVICE_ACCOUNT. The workflow uses read-only access to compare two 28-day periods, allowing three days for reporting delays. Without this secret only the technical checks run. Update the monitoring URL when moving domains.
 
 ### Canonical domain
 
@@ -18,7 +18,7 @@ To check a local build against its canonical configuration, run `node scripts/se
 
 ## Contact
 
-Set RESEND_API_KEY, CONTACT_FROM (a verified sender), CONTACT_TO (the approved recipient), TURNSTILE_SECRET_KEY and NEXT_PUBLIC_TURNSTILE_SITE_KEY in Vercel production settings. Allow flurziwebsite.vercel.app on the Turnstile widget. CONTACT_ALLOWED_ORIGINS defaults to the configured SITE_URL or the public Vercel origin. If already set, include https://flurziwebsite.vercel.app explicitly. Redeploy. Check a real test enquiry with the receiving team before assuming inbox delivery.
+Set RESEND_API_KEY, CONTACT_FROM (a verified sender), CONTACT_TO (the approved recipient), TURNSTILE_SECRET_KEY and NEXT_PUBLIC_TURNSTILE_SITE_KEY in Vercel production settings. Allow www.flurzihq.com on the Turnstile widget. CONTACT_ALLOWED_ORIGINS defaults to the configured SITE_URL or the public Vercel origin. If already set, include https://www.flurzihq.com explicitly. Redeploy. Check a real test enquiry with the receiving team before assuming inbox delivery.
 
 ## Flurzi Creators
 
